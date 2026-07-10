@@ -3,12 +3,12 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { heroPhrases } from '../data/heroPhrases'
 import profileImg from '../assets/profileimg.jpg'
 
-export default function About({ opacity, scale, y }) {
+export default function About({ opacity, y }) {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const nextPhrase = () => setPhraseIndex(i => (i + 1) % heroPhrases.length)
 
   return (
-    <motion.section style={{ ...styles.section, opacity, scale, y }}>
+    <motion.section style={{ ...styles.section, opacity, y }}>
       <motion.img
         src={profileImg}
         alt="Pavel Lehmbeck"

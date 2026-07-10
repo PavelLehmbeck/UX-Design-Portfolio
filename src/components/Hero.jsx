@@ -1,14 +1,14 @@
 import { motion, useTransform } from 'framer-motion'
 import heroImage from '../assets/hero.png'
 
-export default function Hero({ opacity, blur }) {
-  const filter = useTransform(blur, (v) => `blur(${v}px) brightness(${1 - (v / 15) * 0.4})`)
+export default function Hero({ blur, darken }) {
+  const filter = useTransform([blur, darken], ([v, d]) => `blur(${v}px) brightness(${(1 - (v / 15) * 0.6) * d})`)
 
   return (
-    <motion.section style={{ ...styles.section, opacity, filter }}>
+    <motion.section style={{ ...styles.section, filter }}>
       <img src={heroImage} alt="" style={styles.image} />
       <h1 style={styles.title}>Value comes from design</h1>
-      <h2 style={styles.subtitle}>Which starts with understanding people</h2>
+      <h2 style={styles.subtitle}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
     </motion.section>
   )
 }
@@ -41,7 +41,7 @@ const styles = {
   },
   subtitle: {
     position: 'absolute',
-    top: '110%',
+    top: '53%',
     left: '5%',
     transform: 'translateY(-50%)',
     margin: 0,

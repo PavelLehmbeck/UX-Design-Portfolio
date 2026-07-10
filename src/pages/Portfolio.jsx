@@ -1,56 +1,64 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
 import { useScroll, useTransform } from 'framer-motion'
 import Nav from '../components/Nav'
-// import Sidebar from '../components/Sidebar'
 import Hero from '../components/Hero'
 import About from '../components/About'
 import Work from '../components/Work'
 import Beyond from '../components/Beyond'
 import Contact from '../components/Contact'
 
-// Scroll distance (in vh) for each phase of the pinned Hero/About timeline.
-const HOLD_HERO_VH = 50
-const CROSSFADE_VH = 100
-const HOLD_ABOUT_VH = 50
-const EXIT_ABOUT_VH = 100
-const TOTAL_VH = HOLD_HERO_VH + CROSSFADE_VH + HOLD_ABOUT_VH + EXIT_ABOUT_VH
+// About gets its own pinned "stage": delay 100vh, fade over the next 100vh,
+// hold for 50vh, then release (100vh) into Work.
+const ABOUT_FADE_DELAY_VH = 100
+const ABOUT_FADE_DURATION_VH = 100
+const ABOUT_HOLD_VH = 50
+const ABOUT_RELEASE_VH = 100
+const ABOUT_STAGE_VH = ABOUT_FADE_DELAY_VH + ABOUT_FADE_DURATION_VH + ABOUT_HOLD_VH + ABOUT_RELEASE_VH
 
-const crossfadeStart = HOLD_HERO_VH / TOTAL_VH
-const crossfadeEnd = (HOLD_HERO_VH + CROSSFADE_VH) / TOTAL_VH
-const exitStart = (HOLD_HERO_VH + CROSSFADE_VH + HOLD_ABOUT_VH) / TOTAL_VH
+// Hero is a permanent sticky background: only its blur animates, finishing before About starts to fade in.
+const HERO_BLUR_VH = ABOUT_FADE_DELAY_VH
 
 export default function Portfolio() {
   const mainRef = useRef(null)
-  const transitionRef = useRef(null)
+  const [viewportHeight, setViewportHeight] = useState(() => window.innerHeight)
 
-  const { scrollYProgress } = useScroll({
-    target: transitionRef,
-    container: mainRef,
-    offset: ['start start', 'end start'],
-  })
+  useEffect(() => {
+    const handleResize = () => setViewportHeight(window.innerHeight)
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
 
-  const heroOpacity = useTransform(scrollYProgress, [crossfadeStart, crossfadeEnd], [1, 0])
-  const heroBlur = useTransform(scrollYProgress, [crossfadeStart, crossfadeEnd], [0, 15])
-  const aboutEntrance = useTransform(scrollYProgress, [crossfadeStart, crossfadeEnd], [0, 1])
-  const aboutExit = useTransform(scrollYProgress, [exitStart, 1], [1, 0])
-  const aboutOpacity = useTransform([aboutEntrance, aboutExit], ([entrance, exit]) => entrance * exit)
-  const aboutScale = useTransform(scrollYProgress, [exitStart, 1], [1, 0.9])
-  const aboutY = useTransform(scrollYProgress, [crossfadeStart, crossfadeEnd], [16, 0])
+  // Driving everything off raw scroll pixels (rather than a target+offset useScroll) --
+  // Framer Motion's target-based scrollYProgress doesn't reliably propagate to `opacity`
+  // (transform-based values like `y` are unaffected, but opacity silently freezes).
+  const { scrollY } = useScroll({ container: mainRef })
+  const heroBlur = useTransform(scrollY, [0, viewportHeight * (HERO_BLUR_VH / 100)], [0, 15])
+
+  // Continue darkening Hero to full black over the About -> Work release window,
+  // so it bottoms out to black right as Work begins.
+  const releaseStartVh = ABOUT_FADE_DELAY_VH + ABOUT_FADE_DURATION_VH + ABOUT_HOLD_VH
+  const releaseEndVh = ABOUT_STAGE_VH
+  const heroDarken = useTransform(scrollY, [viewportHeight * (releaseStartVh / 100), viewportHeight * (releaseEndVh / 100)], [1, 0])
+
+  const aboutFadeStartPx = viewportHeight * (ABOUT_FADE_DELAY_VH / 100)
+  const aboutFadeEndPx = viewportHeight * ((ABOUT_FADE_DELAY_VH + ABOUT_FADE_DURATION_VH) / 100)
+  const aboutOpacity = useTransform(scrollY, [aboutFadeStartPx, aboutFadeEndPx], [0, 1])
+  const aboutY = useTransform(scrollY, [aboutFadeStartPx, aboutFadeEndPx], [16, 0])
 
   return (
     <>
       <Nav />
-      {/* <Sidebar /> */}
       <main ref={mainRef}>
-        <div ref={transitionRef} style={styles.transitionWrapper}>
-          <div id="hero1" style={styles.heroAnchor} />
+        <div id="hero1" style={styles.heroSticky}>
+          <Hero blur={heroBlur} darken={heroDarken} />
+        </div>
+        <div style={styles.aboutStage}>
           <div id="about" style={styles.aboutAnchor} />
-          <div style={styles.pinnedFrame}>
-            <Hero opacity={heroOpacity} blur={heroBlur} />
-            <About opacity={aboutOpacity} scale={aboutScale} y={aboutY} />
+          <div style={styles.aboutSticky}>
+            <About opacity={aboutOpacity} y={aboutY} />
           </div>
         </div>
-        <Work mainRef={mainRef} />
+        <Work />
         <Beyond />
         <Contact />
       </main>
@@ -59,25 +67,27 @@ export default function Portfolio() {
 }
 
 const styles = {
-  transitionWrapper: {
-    position: 'relative',
-    height: `${TOTAL_VH}vh`,
-  },
-  heroAnchor: {
-    position: 'absolute',
+  heroSticky: {
+    position: 'sticky',
     top: 0,
-    height: `${HOLD_HERO_VH}vh`,
-    width: '1px',
-    pointerEvents: 'none',
+    height: '100vh',
+    overflow: 'hidden',
+    zIndex: 0,
+  },
+  aboutStage: {
+    position: 'relative',
+    height: `${ABOUT_STAGE_VH}vh`,
+    marginTop: '-100vh',
+    zIndex: 1,
   },
   aboutAnchor: {
     position: 'absolute',
-    top: `${HOLD_HERO_VH + CROSSFADE_VH}vh`,
-    height: `${HOLD_ABOUT_VH + EXIT_ABOUT_VH}vh`,
+    top: `${ABOUT_FADE_DELAY_VH + ABOUT_FADE_DURATION_VH}vh`,
+    height: `${ABOUT_HOLD_VH + ABOUT_RELEASE_VH}vh`,
     width: '1px',
     pointerEvents: 'none',
   },
-  pinnedFrame: {
+  aboutSticky: {
     position: 'sticky',
     top: 0,
     height: '100vh',
