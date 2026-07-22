@@ -2,17 +2,14 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 import { useTransition } from './TransitionProvider'
-import cookiesImg from '../assets/cookies.png'
-import trustableImg from '../assets/trustable.jpg'
-import designflowsImg from '../assets/designflows.png'
 
 const placeholderColors = ['#3a3a3a', '#4d4d4d', '#606060']
-const images = [cookiesImg, trustableImg, designflowsImg]
 const easeHouse = [0.76, 0, 0.24, 1]
 
 export default function Work() {
   const { navigateTo } = useTransition()
   const [hoveredIndex, setHoveredIndex] = useState(null)
+  const featuredProjects = projects.filter(p => p.featured)
 
   return (
     <motion.section
@@ -24,7 +21,7 @@ export default function Work() {
       style={styles.section}
     >
       <div style={styles.row}>
-        {projects.map((project, i) => {
+        {featuredProjects.map((project, i) => {
           const isActive = hoveredIndex === i
 
           return (
@@ -45,9 +42,9 @@ export default function Work() {
                 cursor: isActive ? 'pointer' : 'default',
               }}
             >
-              {images[i] && (
+              {project.image && (
                 <motion.img
-                  src={images[i]}
+                  src={project.image}
                   alt=""
                   animate={{ filter: isActive ? 'grayscale(0)' : 'grayscale(1)' }}
                   transition={{ duration: 0.4, ease: easeHouse }}

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 
-export default function Nav() {
+export default function Nav({ onProjectsClick, onLogoClick, color }) {
   return (
     <motion.nav
       initial={{ y: '-100%', opacity: 0 }}
@@ -8,12 +8,12 @@ export default function Nav() {
       transition={{ duration: 0.4, ease: [0.25, 0, 0, 1] }}
       style={styles.nav}
     >
-      <span style={styles.logo}>Pavel Lehmbeck</span>
+      <motion.button type="button" onClick={onLogoClick} style={{ ...styles.linkButton, ...styles.logo, color }}>Pavel Lehmbeck</motion.button>
       <div style={styles.links}>
-        <a href="#work" style={styles.link}>Work</a>
-        <a href="#about" style={styles.link}>About</a>
-        <a href="#beyond" style={styles.link}>Beyond</a>
-        <a href="#contact" style={styles.link}>Contact</a>
+        <motion.button type="button" onClick={onProjectsClick} style={{ ...styles.linkButton, color }}>Projects</motion.button>
+        <motion.a href="#about" style={{ ...styles.link, color }}>About</motion.a>
+        <motion.a href="#beyond" style={{ ...styles.link, color }}>Beyond</motion.a>
+        <motion.a href="#contact" style={{ ...styles.link, color }}>Contact</motion.a>
       </div>
     </motion.nav>
   )
@@ -35,7 +35,7 @@ const styles = {
   logo: {
     fontWeight: 700,
     fontSize: '1rem',
-    color: '#fff',
+    textDecoration: 'none',
   },
   links: {
     display: 'flex',
@@ -43,8 +43,17 @@ const styles = {
   },
   link: {
     textDecoration: 'none',
-    color: '#fff',
     fontWeight: 700,
     fontSize: '0.9rem',
+  },
+  linkButton: {
+    background: 'none',
+    border: 'none',
+    padding: 0,
+    font: 'inherit',
+    textDecoration: 'none',
+    fontWeight: 700,
+    fontSize: '0.9rem',
+    cursor: 'pointer',
   },
 }

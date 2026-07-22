@@ -6,6 +6,7 @@ import About from '../components/About'
 import Work from '../components/Work'
 import Beyond from '../components/Beyond'
 import Contact from '../components/Contact'
+import ProjectsPopup from '../components/ProjectsPopup'
 
 // About gets its own pinned "stage": delay 100vh, fade over the next 100vh,
 // hold for 50vh, then release (100vh) into Work.
@@ -21,6 +22,7 @@ const HERO_BLUR_VH = ABOUT_FADE_DELAY_VH
 export default function Portfolio() {
   const mainRef = useRef(null)
   const [viewportHeight, setViewportHeight] = useState(() => window.innerHeight)
+  const [isProjectsOpen, setIsProjectsOpen] = useState(false)
 
   useEffect(() => {
     const handleResize = () => setViewportHeight(window.innerHeight)
@@ -44,10 +46,34 @@ export default function Portfolio() {
   const aboutFadeEndPx = viewportHeight * ((ABOUT_FADE_DELAY_VH + ABOUT_FADE_DURATION_VH) / 100)
   const aboutOpacity = useTransform(scrollY, [aboutFadeStartPx, aboutFadeEndPx], [0, 1])
   const aboutY = useTransform(scrollY, [aboutFadeStartPx, aboutFadeEndPx], [16, 0])
+  // Belt-and-braces against a sticky/opacity compositor bug where some browsers keep
+  // painting a stale frame of this layer after it scrolls out and back into view --
+  // visibility fully drops it from painting instead of just blending it to transparent.
+  const aboutVisibility = useTransform(scrollY, v => (v <= aboutFadeStartPx ? 'hidden' : 'visible'))
+
+  // Hero is a bright background, so the nav starts dark. It crossfades to white
+  // as soon as About starts fading in over it, stays white through About/Work,
+  // then back to dark once Beyond's white background begins.
+  const beyondStartVh = 100 + (ABOUT_STAGE_VH - 100) + 100
+  const navColor = useTransform(
+    scrollY,
+    [
+      aboutFadeStartPx,
+      aboutFadeEndPx,
+      viewportHeight * (beyondStartVh / 100) - 100,
+      viewportHeight * (beyondStartVh / 100),
+    ],
+    ['#212121', '#fff', '#fff', '#212121']
+  )
 
   return (
     <>
-      <Nav />
+      <Nav
+        onProjectsClick={() => setIsProjectsOpen(true)}
+        onLogoClick={() => mainRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+        color={navColor}
+      />
+      <ProjectsPopup isOpen={isProjectsOpen} onClose={() => setIsProjectsOpen(false)} />
       <main ref={mainRef}>
         <div id="hero1" style={styles.heroSticky}>
           <Hero blur={heroBlur} darken={heroDarken} />
@@ -55,7 +81,7 @@ export default function Portfolio() {
         <div style={styles.aboutStage}>
           <div id="about" style={styles.aboutAnchor} />
           <div style={styles.aboutSticky}>
-            <About opacity={aboutOpacity} y={aboutY} />
+            <About opacity={aboutOpacity} y={aboutY} visibility={aboutVisibility} />
           </div>
         </div>
         <Work />
@@ -73,6 +99,8 @@ const styles = {
     height: '100vh',
     overflow: 'hidden',
     zIndex: 0,
+    transform: 'translateZ(0)',
+    willChange: 'transform',
   },
   aboutStage: {
     position: 'relative',
@@ -92,5 +120,7 @@ const styles = {
     top: 0,
     height: '100vh',
     overflow: 'hidden',
+    transform: 'translateZ(0)',
+    willChange: 'transform',
   },
 }

@@ -11,12 +11,10 @@ export default function Contact() {
       >
         <h2 style={styles.heading}>Let's talk</h2>
         <p style={styles.sub}>
-          Open to new projects and collaborations. Reach out and I'll get back to you.
+          Open to work. Open for projects. Open for a coffee.
         </p>
         <motion.a
           href="mailto:lehmbeck.pavel@icloud.com"
-          whileHover={{ scale: 1.05 }}
-          whileTap={{ scale: 0.97 }}
           style={styles.email}
         >
           lehmbeck.pavel@icloud.com

@@ -3,20 +3,22 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { heroPhrases } from '../data/heroPhrases'
 import profileImg from '../assets/profileimg.jpg'
 
-export default function About({ opacity, y }) {
+export default function About({ opacity, y, visibility }) {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const nextPhrase = () => setPhraseIndex(i => (i + 1) % heroPhrases.length)
 
   return (
-    <motion.section style={{ ...styles.section, opacity, y }}>
-      <motion.img
-        src={profileImg}
-        alt="Pavel Lehmbeck"
+    <motion.section style={{ ...styles.section, opacity, y, visibility }}>
+      <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2 }}
-        style={styles.photo}
-      />
+        style={styles.photoWrapper}
+      >
+        <img src={profileImg} alt="Pavel Lehmbeck" style={styles.photo} />
+        <div style={styles.borderRightLine} />
+        <div style={styles.borderBottomLine} />
+      </motion.div>
       <div style={styles.textColumn}>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
@@ -57,8 +59,8 @@ export default function About({ opacity, y }) {
           transition={{ duration: 0.7, delay: 0.5 }}
           style={styles.bio}
         >
-          Placeholder text goes here. This is where a short continuing bio about my
-          background, approach, and experience will live.
+          Most people call me a UX Designer.
+          To keep it short, i'm a creative problem-solver with a user-centric focus. 
         </motion.p>
       </div>
     </motion.section>
@@ -70,24 +72,44 @@ const styles = {
     position: 'absolute',
     top: 0,
     left: 0,
-    width: '100%',
+    right: 0,
     height: '100%',
+    maxWidth: '1000px',
+    margin: '0 auto',
     zIndex: 1,
     display: 'flex',
-    flexDirection: 'row',
     alignItems: 'center',
-    justifyContent: 'flex-start',
+    justifyContent: 'flex-end',
     gap: '48px',
     padding: '0 64px',
-    maxWidth: '900px',
+  },
+  photoWrapper: {
+    position: 'relative',
+    width: '320px',
+    aspectRatio: '1 / 1',
+    flexShrink: 0,
   },
   photo: {
-    width: '200px',
-    aspectRatio: '9 / 16',
+    width: '100%',
+    height: '100%',
     objectFit: 'cover',
-    borderRadius: '12px',
-    flexShrink: 0,
     display: 'block',
+  },
+  borderRightLine: {
+    position: 'absolute',
+    right: '-5px',
+    bottom: 0,
+    width: '5px',
+    height: 'calc(100% - 5px)',
+    background: '#2ecc71',
+  },
+  borderBottomLine: {
+    position: 'absolute',
+    right: 0,
+    bottom: '-5px',
+    height: '5px',
+    width: 'calc(100% - 5px)',
+    background: '#2ecc71',
   },
   textColumn: {
     display: 'flex',
@@ -114,8 +136,8 @@ const styles = {
     padding: '6px 16px',
     fontSize: '0.85rem',
     background: 'transparent',
-    border: '1px solid #888',
-    color: '#888',
+    border: '1px solid #fff',
+    color: '#fff',
     textDecoration: 'none',
     borderRadius: '8px',
     fontWeight: 500,

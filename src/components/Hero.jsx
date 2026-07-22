@@ -7,8 +7,10 @@ export default function Hero({ blur, darken }) {
   return (
     <motion.section style={{ ...styles.section, filter }}>
       <img src={heroImage} alt="" style={styles.image} />
-      <h1 style={styles.title}>Value comes from design</h1>
-      <h2 style={styles.subtitle}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
+      <div style={styles.textBlock}>
+        <h1 style={styles.title}>Value comes <br/> from design</h1>
+        <h2 style={styles.subtitle}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
+      </div>
     </motion.section>
   )
 }
@@ -28,26 +30,26 @@ const styles = {
     objectFit: 'cover',
     display: 'block',
   },
-  title: {
+  textBlock: {
     position: 'absolute',
-    top: '35%',
-    left: '5%',
+    top: '45%',
+    left: '15%',
     transform: 'translateY(-50%)',
+    maxWidth: '50%',
+  },
+  title: {
     margin: 0,
-    color: '#fff',
+    color: '#212121',
     fontSize: '6rem',
     fontWeight: 700,
-    maxWidth: '40%',
+    lineHeight: 0.95,
   },
   subtitle: {
-    position: 'absolute',
-    top: '53%',
-    left: '5%',
-    transform: 'translateY(-50%)',
     margin: 0,
-    color: '#fff',
+    marginTop: '24px',
+    color: '#212121',
     fontSize: '1.25rem',
     fontWeight: 700,
-    maxWidth: '40%',
+    maxWidth: '80%',
   },
 }
