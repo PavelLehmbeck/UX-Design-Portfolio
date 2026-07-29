@@ -25,7 +25,7 @@ export default function Trustable() {
 const styles = {
   description: {
     fontSize: '1.15rem',
-    color: '#555',
+    color: '#fff',
     lineHeight: 1.8,
   },
 }

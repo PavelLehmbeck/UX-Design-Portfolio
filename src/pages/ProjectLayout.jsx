@@ -1,13 +1,15 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTransition } from '../components/TransitionProvider'
 
-export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage }) {
+export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage, showWipBanner = true }) {
   const { navigateTo } = useTransition()
   const [view, setView] = useState('process')
+  const pageRef = useRef(null)
 
   return (
     <motion.main
+      ref={pageRef}
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 0, 0, 1] }}
@@ -65,25 +67,40 @@ export default function ProjectLayout({ project, intro, resultContent, processCo
           >
             {view === 'result' ? resultContent : (
               <>
-                <div style={styles.warning}>
-                  <span style={styles.warningIcon}>⚠</span>
-                  <div>
-                    <h2 style={styles.warningTitle}>CAUTION! WORK IN PROGRESS</h2>
-                    <p style={styles.warningText}>
-                      Alright, listen up! This site&apos;s still under construction — don&apos;t go treating
-                      anything below this line like it&apos;s finished. Margins are eyeballed, not measured
-                      yet, so don&apos;t come crying to me about alignment. Images are placeholders, structure&apos;s
-                      still getting framed, and the copy&apos;s stand-in text until somebody sits down and
-                      writes it for real. Keep your hard hat on, step around the loose panels, and don&apos;t
-                      quote me on any of it till I say it&apos;s signed off.
-                    </p>
+                {showWipBanner && (
+                  <div style={styles.warning}>
+                    <span style={styles.warningIcon}>⚠</span>
+                    <div>
+                      <h2 style={styles.warningTitle}>CAUTION! WORK IN PROGRESS</h2>
+                      <p style={styles.warningText}>
+                        Alright, listen up! This site&apos;s still under construction — don&apos;t go treating
+                        anything below this line like it&apos;s finished. Margins are eyeballed, not measured
+                        yet, so don&apos;t come crying to me about alignment. Images are placeholders, structure&apos;s
+                        still getting framed, and the copy&apos;s stand-in text until somebody sits down and
+                        writes it for real. Keep your hard hat on, step around the loose panels, and don&apos;t
+                        quote me on any of it till I say it&apos;s signed off.
+                      </p>
+                    </div>
                   </div>
-                </div>
+                )}
                 {processContent}
               </>
             )}
           </motion.div>
         </AnimatePresence>
+      </div>
+
+      <div style={styles.footerActions}>
+        <button type="button" onClick={() => navigateTo('/')} style={styles.footerButton}>
+          Go back
+        </button>
+        <button
+          type="button"
+          onClick={() => pageRef.current?.scrollTo({ top: 0, behavior: 'smooth' })}
+          style={styles.footerButton}
+        >
+          Back to top
+        </button>
       </div>
     </motion.main>
   )
@@ -164,7 +181,7 @@ const styles = {
   switch: {
     display: 'inline-flex',
     padding: '4px',
-    background: 'rgba(255,255,255,0.08)',
+    background: '#181818',
     borderRadius: '100px',
     gap: '4px',
   },
@@ -177,7 +194,7 @@ const styles = {
     fontSize: '0.85rem',
     fontWeight: 600,
     letterSpacing: '0.02em',
-    color: 'rgba(255,255,255,0.6)',
+    color: '#999',
     transition: 'color 0.2s ease',
   },
   switchOptionActive: {
@@ -192,12 +209,7 @@ const styles = {
   },
   body: {
     maxWidth: '640px',
-    marginTop: '16px',
-  },
-  description: {
-    fontSize: '1.15rem',
-    color: '#555',
-    lineHeight: 1.8,
+    margin: '16px auto 0',
   },
   warning: {
     display: 'flex',
@@ -224,7 +236,24 @@ const styles = {
   },
   warningText: {
     fontSize: '0.95rem',
-    color: 'rgba(255,255,255,0.75)',
+    color: '#fff',
     lineHeight: 1.7,
+  },
+  footerActions: {
+    display: 'flex',
+    justifyContent: 'center',
+    gap: '16px',
+    marginTop: '96px',
+  },
+  footerButton: {
+    background: 'rgba(255,255,255,0.08)',
+    border: '1px solid rgba(255,255,255,0.2)',
+    color: '#fff',
+    fontWeight: 600,
+    fontSize: '0.9rem',
+    letterSpacing: '0.02em',
+    padding: '14px 28px',
+    borderRadius: '100px',
+    cursor: 'pointer',
   },
 }

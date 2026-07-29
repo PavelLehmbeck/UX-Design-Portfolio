@@ -3,7 +3,7 @@ export const beyondCategories = [
     title: 'Diplomas',
     items: [
       { name: 'BSc in Interaction Design', meta: 'Mälardalens University · 2026' },
-      { name: 'HVE in UX Design', meta: 'Hyper Island · 2021' },
+      { name: 'Associates degree in UX Design', meta: 'Hyper Island · 2021' },
       { name: 'AXprogrammet', meta: 'Idélab · 2025' },
     ],
   },
