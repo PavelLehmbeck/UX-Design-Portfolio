@@ -34,13 +34,13 @@ export default function Beyond() {
 
 const styles = {
   section: {
-    minHeight: '100vh',
+    minHeight: '60vh',
     position: 'relative',
     zIndex: 1,
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    padding: '80px 64px',
+    padding: '80px 64px 40px',
     background: '#fff',
   },
   inner: {

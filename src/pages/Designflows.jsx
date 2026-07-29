@@ -21,7 +21,7 @@ export default function Designflows() {
             </p>
             <p style={styles.sectionText}>
               The Design brief started with taking you to the future where researchers
-              and workers live on the Moon.
+              and workers live on the Moon. 
             </p>
           </section>
         </div>

@@ -19,11 +19,6 @@ export default function Contact() {
         >
           lehmbeck.pavel@icloud.com
         </motion.a>
-        <div style={styles.socials}>
-          <a href="#" style={styles.socialLink}>LinkedIn</a>
-          <a href="#" style={styles.socialLink}>Dribbble</a>
-          <a href="#" style={styles.socialLink}>Read.cv</a>
-        </div>
       </motion.div>
     </section>
   )
@@ -31,14 +26,14 @@ export default function Contact() {
 
 const styles = {
   section: {
-    height: '100vh',
+    minHeight: '60vh',
     position: 'relative',
     zIndex: 1,
     background: '#fff',
     display: 'flex',
     flexDirection: 'column',
     justifyContent: 'center',
-    padding: '80px 64px 48px',
+    padding: '40px 64px 80px',
   },
   heading: {
     fontSize: '2rem',
@@ -59,15 +54,5 @@ const styles = {
     fontWeight: 600,
     color: '#111',
     textDecoration: 'none',
-    marginBottom: '40px',
-  },
-  socials: {
-    display: 'flex',
-    gap: '24px',
-  },
-  socialLink: {
-    color: '#555',
-    textDecoration: 'none',
-    fontSize: '0.9rem',
   },
 }
