@@ -2,29 +2,31 @@ import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { heroPhrases } from '../data/heroPhrases'
 import profileImg from '../assets/profileimg.jpg'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function About({ opacity, y, visibility }) {
   const [phraseIndex, setPhraseIndex] = useState(0)
   const nextPhrase = () => setPhraseIndex(i => (i + 1) % heroPhrases.length)
+  const isMobile = useIsMobile()
 
   return (
-    <motion.section style={{ ...styles.section, opacity, y, visibility }}>
+    <motion.section style={{ ...styles.section, ...(isMobile ? styles.sectionMobile : null), opacity, y, visibility }}>
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.7, delay: 0.2 }}
-        style={styles.photoWrapper}
+        style={{ ...styles.photoWrapper, ...(isMobile ? styles.photoWrapperMobile : null) }}
       >
         <img src={profileImg} alt="Pavel Lehmbeck" style={styles.photo} />
         <div style={styles.borderRightLine} />
         <div style={styles.borderBottomLine} />
       </motion.div>
-      <div style={styles.textColumn}>
+      <div style={{ ...styles.textColumn, ...(isMobile ? styles.textColumnMobile : null) }}>
         <motion.h2
           initial={{ opacity: 0, y: 40 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.2 }}
-          style={styles.heading}
+          style={{ ...styles.heading, ...(isMobile ? styles.headingMobile : null) }}
         >
           Hi. I am a UX Designer <br />that loves
           <motion.button
@@ -57,7 +59,7 @@ export default function About({ opacity, y, visibility }) {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, delay: 0.5 }}
-          style={styles.bio}
+          style={{ ...styles.bio, ...(isMobile ? styles.bioMobile : null) }}
         >
           Most people call me a UX Designer.
           To keep it short, i'm a creative problem-solver with a user-centric focus. 
@@ -83,11 +85,20 @@ const styles = {
     gap: '48px',
     padding: '0 64px',
   },
+  sectionMobile: {
+    flexDirection: 'column',
+    justifyContent: 'center',
+    gap: '20px',
+    padding: '0 24px',
+  },
   photoWrapper: {
     position: 'relative',
     width: '320px',
     aspectRatio: '1 / 1',
     flexShrink: 0,
+  },
+  photoWrapperMobile: {
+    width: '120px',
   },
   photo: {
     width: '100%',
@@ -116,6 +127,9 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'flex-end',
   },
+  textColumnMobile: {
+    alignItems: 'center',
+  },
   heading: {
     fontSize: 'clamp(1rem, 3vw, 2rem)',
     fontWeight: 700,
@@ -123,6 +137,11 @@ const styles = {
     marginBottom: '24px',
     color: '#fff',
     textAlign: 'right',
+  },
+  headingMobile: {
+    fontSize: '1.1rem',
+    textAlign: 'center',
+    marginBottom: '16px',
   },
   phrase: {
     display: 'inline-block',
@@ -151,5 +170,11 @@ const styles = {
     lineHeight: 1.1,
     maxWidth: '50vw',
     textAlign: 'right',
+  },
+  bioMobile: {
+    marginTop: '12px',
+    fontSize: '0.95rem',
+    maxWidth: '100%',
+    textAlign: 'center',
   },
 }

@@ -1,8 +1,11 @@
 import { motion } from 'framer-motion'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Contact() {
+  const isMobile = useIsMobile()
+
   return (
-    <section id="contact" style={styles.section}>
+    <section id="contact" style={{ ...styles.section, ...(isMobile ? styles.sectionMobile : null) }}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -34,6 +37,9 @@ const styles = {
     flexDirection: 'column',
     justifyContent: 'center',
     padding: '40px 64px 80px',
+  },
+  sectionMobile: {
+    padding: '24px 24px 64px',
   },
   heading: {
     fontSize: '2rem',

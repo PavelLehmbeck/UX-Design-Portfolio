@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { projects } from '../data/projects'
 import { useTransition } from './TransitionProvider'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const easeHouse = [0.76, 0, 0.24, 1]
 
@@ -9,6 +10,8 @@ export default function ProjectsPopup({ isOpen, onClose }) {
   const { navigateTo } = useTransition()
   const [hoveredSlug, setHoveredSlug] = useState(null)
   const hoveredProject = projects.find(p => p.slug === hoveredSlug)
+  const isMobile = useIsMobile()
+  const activeSlug = isMobile ? null : hoveredSlug
 
   useEffect(() => {
     if (!isOpen) return
@@ -29,29 +32,31 @@ export default function ProjectsPopup({ isOpen, onClose }) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.4, ease: easeHouse }}
-          style={styles.overlay}
+          style={{ ...styles.overlay, ...(isMobile ? styles.overlayMobile : null) }}
         >
-          <button type="button" aria-label="Close" onClick={onClose} style={styles.close}>&times;</button>
-          <div style={styles.content}>
-            <div style={styles.imagePane}>
-              <AnimatePresence>
-                {hoveredProject?.image && (
-                  <motion.img
-                    key={hoveredProject.slug}
-                    src={hoveredProject.image}
-                    alt=""
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    exit={{ opacity: 0 }}
-                    transition={{ duration: 0.3, ease: easeHouse }}
-                    style={styles.image}
-                  />
-                )}
-              </AnimatePresence>
-            </div>
-            <div style={styles.listPane}>
+          <button type="button" aria-label="Close" onClick={onClose} style={{ ...styles.close, ...(isMobile ? styles.closeMobile : null) }}>&times;</button>
+          <div style={{ ...styles.content, ...(isMobile ? styles.contentMobile : null) }}>
+            {!isMobile && (
+              <div style={styles.imagePane}>
+                <AnimatePresence>
+                  {hoveredProject?.image && (
+                    <motion.img
+                      key={hoveredProject.slug}
+                      src={hoveredProject.image}
+                      alt=""
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.3, ease: easeHouse }}
+                      style={styles.image}
+                    />
+                  )}
+                </AnimatePresence>
+              </div>
+            )}
+            <div style={{ ...styles.listPane, ...(isMobile ? styles.listPaneMobile : null) }}>
               {projects.map(project => {
-                const isActive = hoveredSlug === project.slug
+                const isActive = activeSlug === project.slug
                 return (
                   <motion.button
                     key={project.id}
@@ -66,7 +71,7 @@ export default function ProjectsPopup({ isOpen, onClose }) {
                       color: isActive ? '#fff' : '#111',
                     }}
                     transition={{ duration: 0.3, ease: easeHouse }}
-                    style={styles.item}
+                    style={{ ...styles.item, ...(isMobile ? styles.itemMobile : null) }}
                   >
                     {project.name}
                   </motion.button>
@@ -88,6 +93,9 @@ const styles = {
     zIndex: 200,
     display: 'flex',
   },
+  overlayMobile: {
+    overflowY: 'auto',
+  },
   close: {
     position: 'absolute',
     top: '24px',
@@ -101,6 +109,10 @@ const styles = {
     cursor: 'pointer',
     padding: '8px',
   },
+  closeMobile: {
+    top: '12px',
+    right: '16px',
+  },
   content: {
     width: '100%',
     height: '100%',
@@ -109,6 +121,11 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     padding: '0 64px',
+  },
+  contentMobile: {
+    height: 'auto',
+    minHeight: '100%',
+    padding: '80px 24px 40px',
   },
   imagePane: {
     position: 'relative',
@@ -132,6 +149,11 @@ const styles = {
     alignItems: 'flex-end',
     gap: '4px',
   },
+  listPaneMobile: {
+    flex: '1 1 auto',
+    width: '100%',
+    alignItems: 'stretch',
+  },
   item: {
     border: 'none',
     padding: '16px 24px',
@@ -142,5 +164,10 @@ const styles = {
     textAlign: 'right',
     cursor: 'pointer',
     width: '100%',
+  },
+  itemMobile: {
+    textAlign: 'left',
+    padding: '14px 16px',
+    fontSize: 'clamp(1.25rem, 6vw, 1.75rem)',
   },
 }

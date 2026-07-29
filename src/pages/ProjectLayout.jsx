@@ -1,11 +1,13 @@
 import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTransition } from '../components/TransitionProvider'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage, showWipBanner = true }) {
   const { navigateTo } = useTransition()
   const [view, setView] = useState('process')
   const pageRef = useRef(null)
+  const isMobile = useIsMobile()
 
   return (
     <motion.main
@@ -13,9 +15,9 @@ export default function ProjectLayout({ project, intro, resultContent, processCo
       initial={{ opacity: 0, y: 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay: 0.35, ease: [0.25, 0, 0, 1] }}
-      style={styles.page}
+      style={{ ...styles.page, ...(isMobile ? styles.pageMobile : null) }}
     >
-      <button onClick={() => navigateTo('/')} style={styles.back}>← Back</button>
+      <button onClick={() => navigateTo('/')} style={{ ...styles.back, ...(isMobile ? styles.backMobile : null) }}>← Back</button>
 
       <div style={styles.header}>
         <span style={styles.number}>{project.number}</span>
@@ -114,6 +116,9 @@ const styles = {
     maxWidth: '1100px',
     margin: '0 auto',
   },
+  pageMobile: {
+    padding: '24px 20px 80px',
+  },
   back: {
     background: 'none',
     border: 'none',
@@ -124,6 +129,9 @@ const styles = {
     padding: 0,
     marginBottom: '64px',
     letterSpacing: '0.02em',
+  },
+  backMobile: {
+    marginBottom: '32px',
   },
   header: {
     display: 'flex',
@@ -241,9 +249,10 @@ const styles = {
   },
   footerActions: {
     display: 'flex',
+    flexWrap: 'wrap',
     justifyContent: 'center',
     gap: '16px',
-    marginTop: '96px',
+    marginTop: '64px',
   },
   footerButton: {
     background: 'rgba(255,255,255,0.08)',

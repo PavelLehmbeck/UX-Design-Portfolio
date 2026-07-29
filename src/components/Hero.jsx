@@ -1,15 +1,17 @@
 import { motion, useTransform } from 'framer-motion'
 import heroImage from '../assets/hero.png'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Hero({ blur, darken }) {
   const filter = useTransform([blur, darken], ([v, d]) => `blur(${v}px) brightness(${(1 - (v / 15) * 0.6) * d})`)
+  const isMobile = useIsMobile()
 
   return (
     <motion.section style={{ ...styles.section, filter }}>
       <img src={heroImage} alt="" style={styles.image} />
-      <div style={styles.textBlock}>
-        <h1 style={styles.title}>Value comes <br/> from design</h1>
-        <h2 style={styles.subtitle}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
+      <div style={{ ...styles.textBlock, ...(isMobile ? styles.textBlockMobile : null) }}>
+        <h1 style={{ ...styles.title, ...(isMobile ? styles.titleMobile : null) }}>Value comes <br/> from design</h1>
+        <h2 style={{ ...styles.subtitle, ...(isMobile ? styles.subtitleMobile : null) }}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
       </div>
     </motion.section>
   )
@@ -37,12 +39,20 @@ const styles = {
     transform: 'translateY(-50%)',
     maxWidth: '50%',
   },
+  textBlockMobile: {
+    left: '6%',
+    right: '6%',
+    maxWidth: '88%',
+  },
   title: {
     margin: 0,
     color: '#212121',
-    fontSize: '6rem',
+    fontSize: 'clamp(2.5rem, 10vw, 6rem)',
     fontWeight: 700,
     lineHeight: 0.95,
+  },
+  titleMobile: {
+    fontSize: 'clamp(2.25rem, 12vw, 3rem)',
   },
   subtitle: {
     margin: 0,
@@ -51,5 +61,10 @@ const styles = {
     fontSize: '1.25rem',
     fontWeight: 700,
     maxWidth: '80%',
+  },
+  subtitleMobile: {
+    marginTop: '16px',
+    fontSize: '1rem',
+    maxWidth: '100%',
   },
 }

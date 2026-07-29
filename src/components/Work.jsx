@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { projects } from '../data/projects'
 import { useTransition } from './TransitionProvider'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 const placeholderColors = ['#3a3a3a', '#4d4d4d', '#606060']
 const easeHouse = [0.76, 0, 0.24, 1]
@@ -10,6 +11,51 @@ export default function Work() {
   const { navigateTo } = useTransition()
   const [hoveredIndex, setHoveredIndex] = useState(null)
   const featuredProjects = projects.filter(p => p.featured)
+  const isMobile = useIsMobile()
+
+  if (isMobile) {
+    return (
+      <motion.section
+        id="work"
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        style={styles.sectionMobile}
+      >
+        <div style={styles.columnMobile}>
+          {featuredProjects.map((project, i) => (
+            <button
+              key={project.id}
+              type="button"
+              aria-label={`${project.name} — read case study`}
+              onClick={() => navigateTo(`/project/${project.slug}`)}
+              style={{
+                ...styles.panelMobile,
+                background: placeholderColors[i],
+              }}
+            >
+              {project.image && (
+                <img src={project.image} alt="" style={styles.image} />
+              )}
+              <div style={styles.scrimMobile} />
+              <div style={styles.contentMobile}>
+                <span style={styles.number}>{project.number}</span>
+                <h2 style={styles.title}>{project.title}</h2>
+                <p style={styles.description}>{project.description}</p>
+                <div style={styles.tags}>
+                  {project.tags.map(tag => (
+                    <span key={tag} style={styles.tag}>{tag}</span>
+                  ))}
+                </div>
+                <span style={styles.clickToRead}>&rarr; Tap to read</span>
+              </div>
+            </button>
+          ))}
+        </div>
+      </motion.section>
+    )
+  }
 
   return (
     <motion.section
@@ -86,10 +132,37 @@ const styles = {
     zIndex: 1,
     overflow: 'hidden',
   },
+  sectionMobile: {
+    position: 'relative',
+    zIndex: 1,
+    padding: '32px 16px',
+    background: '#000',
+  },
   row: {
     display: 'flex',
     height: '100%',
     width: '100%',
+  },
+  columnMobile: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
+  },
+  panelMobile: {
+    position: 'relative',
+    height: '70vh',
+    minHeight: '420px',
+    width: '100%',
+    overflow: 'hidden',
+    display: 'flex',
+    alignItems: 'flex-end',
+    border: 'none',
+    borderRadius: '16px',
+    padding: 0,
+    margin: 0,
+    textAlign: 'left',
+    font: 'inherit',
+    cursor: 'pointer',
   },
   panel: {
     position: 'relative',
@@ -131,6 +204,23 @@ const styles = {
     padding: '0 48px 56px',
     width: '420px',
     flexShrink: 0,
+  },
+  scrimMobile: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: '70%',
+    background: 'linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(0,0,0,0.85) 45%, rgba(0,0,0,0) 100%)',
+    pointerEvents: 'none',
+  },
+  contentMobile: {
+    position: 'relative',
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '10px',
+    padding: '0 20px 24px',
+    width: '100%',
   },
   number: {
     fontSize: '0.75rem',

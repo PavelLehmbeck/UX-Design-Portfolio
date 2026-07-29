@@ -21,8 +21,11 @@ html, body {
 main {
   position: relative;
   height: 100vh;
+  height: 100dvh;
   overflow-y: scroll;
+  overflow-x: hidden;
   scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
 }
 
 h1 {

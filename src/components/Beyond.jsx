@@ -1,9 +1,12 @@
 import { motion } from 'framer-motion'
 import { beyondCategories } from '../data/beyond'
+import { useIsMobile } from '../hooks/useIsMobile'
 
 export default function Beyond() {
+  const isMobile = useIsMobile()
+
   return (
-    <section id="beyond" style={styles.section}>
+    <section id="beyond" style={{ ...styles.section, ...(isMobile ? styles.sectionMobile : null) }}>
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -42,6 +45,9 @@ const styles = {
     justifyContent: 'center',
     padding: '80px 64px 40px',
     background: '#fff',
+  },
+  sectionMobile: {
+    padding: '48px 24px 24px',
   },
   inner: {
     maxWidth: '1000px',

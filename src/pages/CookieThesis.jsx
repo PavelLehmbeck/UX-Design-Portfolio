@@ -483,7 +483,7 @@ const styles = {
   },
   collage: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
     gap: '12px',
     marginTop: '20px',
   },
@@ -497,7 +497,7 @@ const styles = {
   },
   affinityGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
     gap: '12px',
   },
   affinityImage: {
@@ -544,10 +544,11 @@ const styles = {
   },
   examplesRow: {
     display: 'flex',
+    flexWrap: 'wrap',
     gap: '12px',
   },
   exampleBox: {
-    flex: 1,
+    flex: '1 1 160px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -562,7 +563,7 @@ const styles = {
   },
   guidelinesGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
     gap: '16px',
   },
   guidelineBox: {
@@ -587,12 +588,13 @@ const styles = {
   },
   pivotRow: {
     display: 'flex',
+    flexWrap: 'wrap',
     alignItems: 'center',
     justifyContent: 'center',
     gap: '16px',
   },
   pivotBox: {
-    flex: '0 1 220px',
+    flex: '1 1 200px',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -610,7 +612,7 @@ const styles = {
   },
   statsGrid: {
     display: 'grid',
-    gridTemplateColumns: 'repeat(2, 1fr)',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
     gap: '16px',
     marginTop: '20px',
   },
@@ -684,10 +686,11 @@ const styles = {
   prototypeEmbed: {
     position: 'relative',
     width: '100%',
-    height: '360px',
+    aspectRatio: '16 / 9',
     borderRadius: '12px',
     overflow: 'hidden',
     border: '1px solid rgba(255,255,255,0.12)',
+    containerType: 'inline-size',
   },
   prototypeIframe: {
     position: 'absolute',
@@ -696,7 +699,7 @@ const styles = {
     width: '1280px',
     height: '720px',
     border: 'none',
-    transform: 'scale(0.5)',
+    transform: 'scale(calc(100cqw / 1280px))',
     transformOrigin: 'top left',
   },
   embedActions: {
