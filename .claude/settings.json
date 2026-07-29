@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npx vite *)",
+      "Bash(disown)",
+      "Bash(kill %1)",
+      "Bash(jobs)",
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(chromium-cli --help)",
+      "PowerShell(Start-Process \"http://localhost:5184/project/cookie-thesis\")"
+    ]
+  }
+}
