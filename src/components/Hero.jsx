@@ -8,7 +8,7 @@ export default function Hero({ blur, darken }) {
 
   return (
     <motion.section style={{ ...styles.section, filter }}>
-      <img src={heroImage} alt="" style={styles.image} />
+      <img src={heroImage} alt="" style={{ ...styles.image, ...(isMobile ? styles.imageMobile : null) }} />
       <div style={{ ...styles.textBlock, ...(isMobile ? styles.textBlockMobile : null) }}>
         <h1 style={{ ...styles.title, ...(isMobile ? styles.titleMobile : null) }}>Value comes <br/> from design</h1>
         <h2 style={{ ...styles.subtitle, ...(isMobile ? styles.subtitleMobile : null) }}>Which starts with understanding people.<br/>And a bunch of sticky notes.</h2>
@@ -30,7 +30,11 @@ const styles = {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
+    objectPosition: 'center',
     display: 'block',
+  },
+  imageMobile: {
+    objectPosition: 'right center',
   },
   textBlock: {
     position: 'absolute',
@@ -40,9 +44,13 @@ const styles = {
     maxWidth: '50%',
   },
   textBlockMobile: {
-    left: '6%',
-    right: '6%',
-    maxWidth: '88%',
+    left: 0,
+    right: 0,
+    top: '26%',
+    width: '100%',
+    maxWidth: '100%',
+    padding: '0 8%',
+    textAlign: 'center',
   },
   title: {
     margin: 0,
