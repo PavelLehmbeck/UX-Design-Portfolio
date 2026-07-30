@@ -1,0 +1,59 @@
+.cv-page {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+@media print {
+  /* Zero page margin gives the browser no room to draw its own
+     title/date/url/page-number header & footer, so it omits them. */
+  @page {
+    margin: 0;
+  }
+
+  html, body, .cv-page {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .cv-page * {
+    background: transparent !important;
+    color: #000000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+
+  .cv-hide-print {
+    display: none !important;
+  }
+
+  .cv-page a {
+    text-decoration: underline;
+  }
+
+  .cv-entry,
+  .cv-page li {
+    break-inside: avoid;
+  }
+
+  /* Keep each section's heading glued to its content: if the whole
+     section can't fit in the remaining space on a page, push the
+     entire thing to the next page rather than splitting it. */
+  .cv-section {
+    break-inside: avoid;
+  }
+
+  .cv-page {
+    padding: 0.6in 0.75in !important;
+    max-width: 100% !important;
+  }
+
+  /* Condensed display webfont can duplicate its text run in the PDF's
+     text layer during headless print rendering; a locally-installed
+     condensed font avoids the risk while keeping a similar look. */
+  .cv-page h1 {
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif !important;
+    letter-spacing: 0.01em;
+  }
+}

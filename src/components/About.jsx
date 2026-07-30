@@ -29,18 +29,6 @@ export default function About({ opacity, y, visibility }) {
           style={{ ...styles.heading, ...(isMobile ? styles.headingMobile : null) }}
         >
           Hi. I am a UX Designer <br />that loves
-          <motion.button
-            type="button"
-            onClick={nextPhrase}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.4 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.97 }}
-            style={styles.cta}
-          >
-            Next
-          </motion.button>
           <br />
           <AnimatePresence mode="wait">
             <motion.span
@@ -54,6 +42,19 @@ export default function About({ opacity, y, visibility }) {
               {heroPhrases[phraseIndex]}
             </motion.span>
           </AnimatePresence>
+          <br />
+          <motion.button
+            type="button"
+            onClick={nextPhrase}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.7, delay: 0.4 }}
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.97 }}
+            style={styles.cta}
+          >
+            Next
+          </motion.button>
         </motion.h2>
         <motion.p
           initial={{ opacity: 0, y: 20 }}
@@ -150,8 +151,7 @@ const styles = {
   cta: {
     display: 'inline-flex',
     alignItems: 'center',
-    verticalAlign: 'middle',
-    marginLeft: '16px',
+    marginTop: '12px',
     padding: '6px 16px',
     fontSize: '0.85rem',
     background: 'transparent',

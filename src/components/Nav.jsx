@@ -1,12 +1,15 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useTransition } from './TransitionProvider'
 
 const easeHouse = [0.76, 0, 0.24, 1]
 
 export default function Nav({ onProjectsClick, onLogoClick, color }) {
   const isMobile = useIsMobile()
+  const { navigateTo } = useTransition()
   const [menuOpen, setMenuOpen] = useState(false)
+  const handleCvClick = () => { setMenuOpen(false); navigateTo('/cv') }
 
   const handleLogoClick = () => { setMenuOpen(false); onLogoClick() }
   const handleProjectsClick = () => { setMenuOpen(false); onProjectsClick() }
@@ -39,6 +42,7 @@ export default function Nav({ onProjectsClick, onLogoClick, color }) {
             <motion.a href="#about" style={{ ...styles.link, color }}>About</motion.a>
             <motion.a href="#beyond" style={{ ...styles.link, color }}>Beyond</motion.a>
             <motion.a href="#contact" style={{ ...styles.link, color }}>Contact</motion.a>
+            <motion.button type="button" onClick={handleCvClick} style={{ ...styles.linkButton, color }}>CV</motion.button>
           </div>
         )}
       </motion.nav>
@@ -92,6 +96,16 @@ export default function Nav({ onProjectsClick, onLogoClick, color }) {
             >
               Contact
             </motion.a>
+            <motion.button
+              type="button"
+              onClick={handleCvClick}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.25 }}
+              style={styles.overlayLink}
+            >
+              CV
+            </motion.button>
           </motion.div>
         )}
       </AnimatePresence>
