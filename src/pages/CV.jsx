@@ -5,6 +5,9 @@ import { beyondCategories } from '../data/beyond'
 import { projects } from '../data/projects'
 import './CV.css'
 
+const SITE_DOMAIN = 'pavellehmbeck.com'
+const SITE_URL = `https://${SITE_DOMAIN}`
+
 const diplomas = beyondCategories.find(c => c.title === 'Diplomas').items
 const awards = beyondCategories.find(c => c.title === 'Awards').items
 
@@ -81,7 +84,7 @@ export default function CV() {
           <span style={styles.dot}>·</span>
           <a href="tel:+46725088818" style={styles.contactLink}>+46 72 508 88 18</a>
           <span style={styles.dot}>·</span>
-          <a href="/" target="_blank" rel="noopener noreferrer" style={styles.contactLink}>Portfolio ↗</a>
+          <a href={SITE_URL} target="_blank" rel="noopener noreferrer" style={styles.contactLink}>{SITE_DOMAIN}</a>
         </div>
       </header>
 
@@ -135,12 +138,12 @@ export default function CV() {
               <div style={styles.entryHead}>
                 <h3 style={styles.role}>{project.name}</h3>
                 <a
-                  href={`/project/${project.slug}`}
+                  href={`${SITE_URL}/project/${project.slug}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   style={styles.projectLink}
                 >
-                  View project ↗
+                  {SITE_DOMAIN}/project/{project.slug}
                 </a>
               </div>
             </div>
