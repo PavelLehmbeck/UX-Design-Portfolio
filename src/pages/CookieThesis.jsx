@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projects } from '../data/projects'
 import ProjectLayout from './ProjectLayout'
@@ -37,6 +37,45 @@ const designGuidelines = [
 function ResultContent() {
   const [lightboxSrc, setLightboxSrc] = useState(null)
   const [prototypeKey, setPrototypeKey] = useState(0)
+  const [isZoomed, setIsZoomed] = useState(false)
+  const lightboxOverlayRef = useRef(null)
+
+  const openLightbox = (src) => {
+    setLightboxSrc(src)
+    setIsZoomed(false)
+  }
+
+  const closeLightbox = () => {
+    setLightboxSrc(null)
+    setIsZoomed(false)
+  }
+
+  useEffect(() => {
+    if (!lightboxSrc) return
+    const handleKeyDown = (e) => { if (e.key === 'Escape') closeLightbox() }
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [lightboxSrc])
+
+  const handleLightboxImageClick = (e) => {
+    e.stopPropagation()
+    if (isZoomed) {
+      setIsZoomed(false)
+      return
+    }
+    const rect = e.currentTarget.getBoundingClientRect()
+    const xRatio = (e.clientX - rect.left) / rect.width
+    const yRatio = (e.clientY - rect.top) / rect.height
+    setIsZoomed(true)
+    requestAnimationFrame(() => {
+      const overlay = lightboxOverlayRef.current
+      if (!overlay) return
+      overlay.scrollTo({
+        left: xRatio * overlay.scrollWidth - overlay.clientWidth / 2,
+        top: yRatio * overlay.scrollHeight - overlay.clientHeight / 2,
+      })
+    })
+  }
 
   return (
     <div style={styles.result}>
@@ -80,7 +119,7 @@ function ResultContent() {
               src={src}
               alt=""
               style={styles.collageImage}
-              onClick={() => setLightboxSrc(src)}
+              onClick={() => openLightbox(src)}
             />
           ))}
         </div>
@@ -137,12 +176,13 @@ function ResultContent() {
       <AnimatePresence>
         {lightboxSrc && (
           <motion.div
+            ref={lightboxOverlayRef}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            style={styles.lightboxOverlay}
-            onClick={() => setLightboxSrc(null)}
+            style={{ ...styles.lightboxOverlay, ...(isZoomed ? styles.lightboxOverlayZoomed : null) }}
+            onClick={() => closeLightbox()}
           >
             <motion.img
               initial={{ scale: 0.96 }}
@@ -151,12 +191,12 @@ function ResultContent() {
               transition={{ duration: 0.2 }}
               src={lightboxSrc}
               alt=""
-              style={styles.lightboxImage}
-              onClick={(e) => e.stopPropagation()}
+              style={{ ...styles.lightboxImage, ...(isZoomed ? styles.lightboxImageZoomed : null) }}
+              onClick={handleLightboxImageClick}
             />
             <button
               type="button"
-              onClick={() => setLightboxSrc(null)}
+              onClick={() => closeLightbox()}
               style={styles.lightboxClose}
               aria-label="Close"
             >
@@ -522,12 +562,25 @@ const styles = {
     background: 'rgba(0,0,0,0.85)',
     cursor: 'zoom-out',
   },
+  lightboxOverlayZoomed: {
+    alignItems: 'flex-start',
+    justifyContent: 'flex-start',
+    overflow: 'auto',
+    cursor: 'auto',
+  },
   lightboxImage: {
     maxWidth: '90vw',
     maxHeight: '90vh',
     borderRadius: '10px',
     boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
-    cursor: 'default',
+    cursor: 'zoom-in',
+  },
+  lightboxImageZoomed: {
+    maxWidth: 'none',
+    maxHeight: 'none',
+    width: 'auto',
+    height: 'auto',
+    cursor: 'zoom-out',
   },
   lightboxClose: {
     position: 'fixed',

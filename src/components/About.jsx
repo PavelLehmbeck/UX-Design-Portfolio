@@ -28,7 +28,7 @@ export default function About({ opacity, y, visibility }) {
           transition={{ duration: 0.7, delay: 0.2 }}
           style={{ ...styles.heading, ...(isMobile ? styles.headingMobile : null) }}
         >
-          Hi. I am a UX Designer <br />that loves
+          Hi. I am a designer <br />that loves
           <br />
           <AnimatePresence mode="wait">
             <motion.span
