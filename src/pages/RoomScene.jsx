@@ -180,7 +180,7 @@ const styles = {
     width: 'min(90vw, 420px)',
     background: '#111',
     border: '1px solid rgba(255,255,255,0.15)',
-    borderRadius: '12px',
+    borderRadius: 0,
     padding: '32px',
   },
   cardTitle: {

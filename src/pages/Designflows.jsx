@@ -6,6 +6,10 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import designflowsIntroImg from '../assets/Case images/Designflows/Designflows intro.png'
 import resultat1Img from '../assets/Case images/Designflows/resultat1.png'
 import resultat2Img from '../assets/Case images/Designflows/resultat2.png'
+import doodlesImg from '../assets/Case images/Designflows/designflows doodling.jpg'
+import functionsImg from '../assets/Case images/Designflows/Designflow functions.jpg'
+import flowchartImg from '../assets/Case images/Designflows/Designflows flowchart.jpg'
+import prototyp1Img from '../assets/Case images/Designflows/Prototyp1.png'
 
 const project = projects.find(p => p.slug === 'designflows')
 
@@ -52,6 +56,41 @@ export default function Designflows() {
     })
   }
 
+  const lightbox = (
+    <AnimatePresence>
+      {lightboxSrc && (
+        <motion.div
+          ref={lightboxOverlayRef}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          style={{ ...styles.lightboxOverlay, ...(isZoomed ? styles.lightboxOverlayZoomed : null) }}
+          onClick={() => closeLightbox()}
+        >
+          <motion.img
+            initial={{ scale: 0.96 }}
+            animate={{ scale: 1 }}
+            exit={{ scale: 0.96 }}
+            transition={{ duration: 0.2 }}
+            src={lightboxSrc}
+            alt=""
+            style={{ ...styles.lightboxImage, ...(isZoomed ? styles.lightboxImageZoomed : null) }}
+            onClick={handleLightboxImageClick}
+          />
+          <button
+            type="button"
+            onClick={() => closeLightbox()}
+            style={styles.lightboxClose}
+            aria-label="Close"
+          >
+            ✕
+          </button>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  )
+
   return (
     <ProjectLayout
       project={project}
@@ -77,38 +116,7 @@ export default function Designflows() {
             </div>
           </div>
 
-          <AnimatePresence>
-            {lightboxSrc && (
-              <motion.div
-                ref={lightboxOverlayRef}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                style={{ ...styles.lightboxOverlay, ...(isZoomed ? styles.lightboxOverlayZoomed : null) }}
-                onClick={() => closeLightbox()}
-              >
-                <motion.img
-                  initial={{ scale: 0.96 }}
-                  animate={{ scale: 1 }}
-                  exit={{ scale: 0.96 }}
-                  transition={{ duration: 0.2 }}
-                  src={lightboxSrc}
-                  alt=""
-                  style={{ ...styles.lightboxImage, ...(isZoomed ? styles.lightboxImageZoomed : null) }}
-                  onClick={handleLightboxImageClick}
-                />
-                <button
-                  type="button"
-                  onClick={() => closeLightbox()}
-                  style={styles.lightboxClose}
-                  aria-label="Close"
-                >
-                  ✕
-                </button>
-              </motion.div>
-            )}
-          </AnimatePresence>
+          {lightbox}
         </div>
       }
       processContent={
@@ -138,9 +146,7 @@ export default function Designflows() {
               <span style={styles.quoteLabel}>DELIVERABLE 2</span>
               <p style={styles.quoteText}>A wireflow of the user journey that captures the logic, usability and functionality</p>
             </blockquote>
-          </section>
-          <section style={styles.section}>
-            <span style={styles.sectionNumber}>02</span>
+
             <h2 style={styles.sectionTitle}>Tell me more about the brief!</h2>
             <p style={styles.sectionText}>
               Unfortunately, by entering the competition, you take part of a disclosed
@@ -150,31 +156,144 @@ export default function Designflows() {
             <h3 style={styles.subheading}>Where would I even start?</h3>
             <p style={styles.sectionText}>
               Like any good design, the key is to understand its users. The issue with
-              these users, is that they dont exist. Luckily, the brief did include 
+              these users, is that they dont exist. Luckily, the brief did include
               user insights from a fictional early access phase. Without spoiling too much,
               i want to mention that these user insights were taken into consideration when
               designing - which any good design should. </p>
-
+          </section>
+          <section style={styles.section}>
+            <span style={styles.sectionNumber}>02</span>
             <h2 style={styles.sectionTitle}>What's the creative process like?</h2>
             <p style={styles.sectionText}>
-            Well, first I needed to understand what living on the moon even would be like. 
+            Well, first I needed to understand what living on the moon even would be like.
             For that, I needed to do some research and a lot of inspiration as well.
             </p>
             <p style={styles.sectionText}>
-            Turns out, the way they count days are very different from on earth. 
+            Turns out, the way they count days are very different from on earth.
             One Lunar day/night averages 14 earth days. That means certain moon locations
-             go without sunlight for an entire month. Then there are the questions of 
-             technical capabilities and limitations. How big are they? How do they charge? Do they fly? 
-             Both usability and creativity are both enablers and showstoppers, 
-             since no one really has the answers to these questions. 
-        
+             go without sunlight for an entire month. Then there are the questions of
+             technical capabilities and limitations. How big are they? How do they charge? Do they fly?
+             Both usability and creativity are both enablers and showstoppers,
+             since no one really has the answers to these questions.
+
              </p>
+             <img
+               src={doodlesImg}
+               alt="Designflows inspiration"
+               style={styles.sectionImage}
+               onClick={() => openLightbox(doodlesImg)}
+             />
              <blockquote style={styles.quote}>
               <p style={styles.quoteText}>
                 Imagine an Hexabot like an extremely sophisticated robot lawn mower. On the moon.
               </p>
              </blockquote>
           </section>
+          <section style={styles.section}>
+            <span style={styles.sectionNumber}>03</span>
+            <h2 style={styles.sectionTitle}>Ideation sessions. A lot of them.</h2>
+            <p style={styles.sectionText}>
+            After research, I did multiple ideation sessions in order to figure out all types 
+            of possible functions that a hexabot could have. These brainstorms were done two more 
+            times, and then sorted the ideas (some were unfeasible, even for a moon robot).
+            These are the functions that were considered for the hexabot:
+            </p>
+            <img
+              src={functionsImg}
+              alt="Designflows ideation"
+              style={styles.sectionImage}
+              onClick={() => openLightbox(functionsImg)}
+            />
+            <p style={styles.sectionText}>
+              The functions were then sorted into pages:
+            </p>
+            <div style={{ ...styles.pageNamesGrid, ...(isMobile ? styles.pageNamesGridMobile : null) }}>
+              <div style={styles.pageNameBox}>Dashboard</div>
+              <div style={styles.pageNameBox}>Overview</div>
+              <div style={styles.pageNameBox}>Detailed HB View</div>
+              <div style={styles.pageNameBox}>Map</div>
+              <div style={styles.pageNameBox}>Emergency Protocol Dashboard (EPD)</div>
+              <div style={styles.pageNameBox}>HB Setup</div>
+              <div style={styles.pageNameBox}>HB Config</div>
+              <div style={styles.pageNameBox}>Task Selection</div>
+              <div style={styles.pageNameBox}>Spectate view</div>
+              <div style={styles.pageNameBox}>Define Home and Station</div>
+              <div style={styles.pageNameBox}>Voice Command</div>
+            </div>
+            <p style={styles.sectionText}>
+              Since three of the pages were supposed to be high-fidelity, three pages were
+              specified as well with functions.
+            </p>
+            <div style={styles.pagesGrid}>
+              <div style={styles.pageBox}>
+                <h3 style={styles.pageBoxTitle}>1. Overview</h3>
+                <ul style={styles.list}>
+                  <li>Current task</li>
+                  <li>Battery %</li>
+                  <li>Name</li>
+                  <li>Storage?</li>
+                  <li>Map of all HB's and Station</li>
+                </ul>
+              </div>
+              <div style={styles.pageBox}>
+                <h3 style={styles.pageBoxTitle}>2. Detailed View</h3>
+                <ul style={styles.list}>
+                  <li>Change task</li>
+                  <li>Queue tasks</li>
+                  <li>Name</li>
+                  <li>Battery Expectancy</li>
+                  <li>Summon / Recall</li>
+                  <li>Spectate view</li>
+                  <li>Charge mode?</li>
+                  <li>Task progression / detailed status</li>
+                  <li>HB Storage</li>
+                </ul>
+              </div>
+              <div style={styles.pageBox}>
+                <h3 style={styles.pageBoxTitle}>3. Dashboard</h3>
+                <ul style={styles.list}>
+                  <li>Set fav tasks</li>
+                  <li>Define tasks</li>
+                  <li>Set home</li>
+                  <li>Voice commands</li>
+                  <li>Configurations</li>
+                  <li>Emergency Protocol Dashboard (EPD)</li>
+                </ul>
+              </div>
+            </div>
+          </section>
+
+          <p style={styles.sectionText}>
+            To structure up all the features in a way that would make most sense for the
+            user, I made a logical flowchart connecting every page and function together.
+          </p>
+
+          <div style={styles.breakout}>
+            <div style={{ ...styles.breakoutInner, ...(isMobile ? styles.breakoutInnerMobile : null) }}>
+              <img
+                src={flowchartImg}
+                alt="Designflows flowchart"
+                style={styles.resultImage}
+                onClick={() => openLightbox(flowchartImg)}
+              />
+            </div>
+          </div>
+
+          <section style={styles.section}>
+            <span style={styles.sectionNumber}>04</span>
+            <h2 style={styles.sectionTitle}>Prototyping</h2>
+            <p style={styles.sectionText}>
+              Placeholder — walk through the prototyping process here.
+            </p>
+            <img
+              src={prototyp1Img}
+              alt="Designflows prototype"
+              style={styles.sectionImage}
+              onClick={() => openLightbox(prototyp1Img)}
+            />
+          </section>
+
+          {lightbox}
         </div>
       }
     />
@@ -209,6 +328,16 @@ const styles = {
     width: '100%',
     height: 'auto',
     borderRadius: '12px',
+    cursor: 'zoom-in',
+  },
+  sectionImage: {
+    display: 'block',
+    width: '100%',
+    maxWidth: '280px',
+    height: 'auto',
+    borderRadius: '12px',
+    margin: '8px 0',
+    alignSelf: 'center',
     cursor: 'zoom-in',
   },
   lightboxOverlay: {
@@ -286,6 +415,57 @@ const styles = {
     fontSize: '1.05rem',
     color: '#fff',
     lineHeight: 1.8,
+  },
+  list: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    paddingLeft: '24px',
+    fontSize: '1.05rem',
+    color: '#fff',
+    lineHeight: 1.8,
+  },
+  pageNamesGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    gap: '12px',
+  },
+  pageNamesGridMobile: {
+    gridTemplateColumns: 'repeat(2, 1fr)',
+  },
+  pageNameBox: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    minHeight: '64px',
+    padding: '12px 16px',
+    background: 'rgba(255,255,255,0.05)',
+    border: '1px solid rgba(255,255,255,0.12)',
+    borderRadius: 0,
+    fontSize: '0.9rem',
+    fontWeight: 600,
+    color: '#fff',
+    lineHeight: 1.4,
+  },
+  pagesGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))',
+    gap: '16px',
+  },
+  pageBox: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '12px',
+    padding: '20px',
+    background: 'rgba(255,255,255,0.05)',
+    border: '1px solid rgba(255,255,255,0.12)',
+    borderRadius: 0,
+  },
+  pageBoxTitle: {
+    fontSize: '1.05rem',
+    fontWeight: 700,
+    color: '#fff',
   },
   underline: {
     textDecoration: 'underline',

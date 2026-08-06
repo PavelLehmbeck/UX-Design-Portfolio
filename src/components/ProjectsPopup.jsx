@@ -55,7 +55,7 @@ export default function ProjectsPopup({ isOpen, onClose }) {
               </div>
             )}
             <div style={{ ...styles.listPane, ...(isMobile ? styles.listPaneMobile : null) }}>
-              {projects.map(project => {
+              {projects.filter(project => !project.disabled).map(project => {
                 const isActive = activeSlug === project.slug
                 return (
                   <motion.button

@@ -630,7 +630,7 @@ const styles = {
     padding: '16px 20px',
     background: 'rgba(255,255,255,0.05)',
     border: '1px solid rgba(255,255,255,0.12)',
-    borderRadius: '48px',
+    borderRadius: 0,
     fontSize: '0.95rem',
     color: '#fff',
     lineHeight: 1.6,

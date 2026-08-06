@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useTransition } from '../components/TransitionProvider'
 import { useIsMobile } from '../hooks/useIsMobile'
 
-export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage, showWipBanner = true }) {
+export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage, showWipBanner = true, showToggle = true }) {
   const { navigateTo } = useTransition()
   const [view, setView] = useState('process')
   const pageRef = useRef(null)
@@ -33,24 +33,26 @@ export default function ProjectLayout({ project, intro, resultContent, processCo
 
       <div style={styles.divider} />
 
-      <div style={styles.switchRow}>
-        <div style={styles.switch}>
-          <button
-            type="button"
-            onClick={() => setView('process')}
-            style={{ ...styles.switchOption, ...(view === 'process' ? styles.switchOptionActive : {}) }}
-          >
-            Process
-          </button>
-          <button
-            type="button"
-            onClick={() => setView('result')}
-            style={{ ...styles.switchOption, ...(view === 'result' ? styles.switchOptionActive : {}) }}
-          >
-            Result
-          </button>
+      {showToggle && (
+        <div style={styles.switchRow}>
+          <div style={styles.switch}>
+            <button
+              type="button"
+              onClick={() => setView('process')}
+              style={{ ...styles.switchOption, ...(view === 'process' ? styles.switchOptionActive : {}) }}
+            >
+              Process
+            </button>
+            <button
+              type="button"
+              onClick={() => setView('result')}
+              style={{ ...styles.switchOption, ...(view === 'result' ? styles.switchOptionActive : {}) }}
+            >
+              Result
+            </button>
+          </div>
         </div>
-      </div>
+      )}
 
       {showHero && (
         heroImage
@@ -227,7 +229,7 @@ const styles = {
     marginBottom: '40px',
     background: 'rgba(250,204,21,0.08)',
     border: '1px solid rgba(250,204,21,0.35)',
-    borderRadius: '10px',
+    borderRadius: 0,
   },
   warningIcon: {
     fontSize: '1.5rem',

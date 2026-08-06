@@ -4,7 +4,7 @@ import { projects } from '../data/projects'
 import { useTransition } from './TransitionProvider'
 import { useIsMobile } from '../hooks/useIsMobile'
 
-const placeholderColors = ['#3a3a3a', '#4d4d4d', '#606060']
+const placeholderColors = ['#3a3a3a', '#4d4d4d', '#606060', '#737373']
 const easeHouse = [0.76, 0, 0.24, 1]
 
 export default function Work() {
@@ -28,11 +28,13 @@ export default function Work() {
             <button
               key={project.id}
               type="button"
-              aria-label={`${project.name} — read case study`}
-              onClick={() => navigateTo(`/project/${project.slug}`)}
+              aria-label={project.disabled ? `${project.name} — coming soon` : `${project.name} — read case study`}
+              aria-disabled={project.disabled || undefined}
+              onClick={() => { if (!project.disabled) navigateTo(`/project/${project.slug}`) }}
               style={{
                 ...styles.panelMobile,
                 background: placeholderColors[i],
+                ...(project.disabled ? styles.panelDisabled : null),
               }}
             >
               {project.image && (
@@ -48,7 +50,7 @@ export default function Work() {
                     <span key={tag} style={styles.tag}>{tag}</span>
                   ))}
                 </div>
-                <span style={styles.clickToRead}>&rarr; Tap to read</span>
+                <span style={styles.clickToRead}>{project.disabled ? 'Coming soon' : <>&rarr; Tap to read</>}</span>
               </div>
             </button>
           ))}
@@ -74,18 +76,19 @@ export default function Work() {
             <motion.button
               key={project.id}
               type="button"
-              aria-label={`${project.name} — click to read`}
+              aria-label={project.disabled ? `${project.name} — coming soon` : `${project.name} — click to read`}
+              aria-disabled={project.disabled || undefined}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
               onFocus={() => setHoveredIndex(i)}
               onBlur={() => setHoveredIndex(null)}
-              onClick={() => { if (isActive) navigateTo(`/project/${project.slug}`) }}
+              onClick={() => { if (isActive && !project.disabled) navigateTo(`/project/${project.slug}`) }}
               animate={{ flexGrow: isActive ? 4 : 1 }}
               transition={{ duration: 0.6, ease: easeHouse }}
               style={{
                 ...styles.panel,
                 background: placeholderColors[i],
-                cursor: isActive ? 'pointer' : 'default',
+                cursor: isActive && !project.disabled ? 'pointer' : 'default',
               }}
             >
               {project.image && (
@@ -115,7 +118,7 @@ export default function Work() {
                     <span key={tag} style={styles.tag}>{tag}</span>
                   ))}
                 </div>
-                <span style={styles.clickToRead}>&rarr; Click to read</span>
+                <span style={styles.clickToRead}>{project.disabled ? 'Coming soon' : <>&rarr; Click to read</>}</span>
               </motion.div>
             </motion.button>
           )
@@ -163,6 +166,9 @@ const styles = {
     textAlign: 'left',
     font: 'inherit',
     cursor: 'pointer',
+  },
+  panelDisabled: {
+    cursor: 'default',
   },
   panel: {
     position: 'relative',
