@@ -10,6 +10,7 @@ import doodlesImg from '../assets/Case images/Designflows/designflows doodling.j
 import functionsImg from '../assets/Case images/Designflows/Designflow functions.jpg'
 import flowchartImg from '../assets/Case images/Designflows/Designflows flowchart.jpg'
 import prototyp1Img from '../assets/Case images/Designflows/Prototyp1.png'
+import prototyp2Img from '../assets/Case images/Designflows/Prototyp2.png'
 
 const project = projects.find(p => p.slug === 'designflows')
 
@@ -283,7 +284,13 @@ export default function Designflows() {
             <span style={styles.sectionNumber}>04</span>
             <h2 style={styles.sectionTitle}>Prototyping</h2>
             <p style={styles.sectionText}>
-              Placeholder — walk through the prototyping process here.
+            The first concept i wanted to capture the main features of the product, 
+            which was to get an overview of the hexabots' statuses and give them tasks. 
+            In the first image (left one) i wanted to create an easy look over all the 
+            registered hexabots, see their battery etc, as well as giving them quick and
+             easy CTA buttons. The second image (right one) was focusing down on a single hexabot. 
+             The focus was to get an easy glance of how its doing in its current task and 
+             structure available tasks. 
             </p>
             <img
               src={prototyp1Img}
@@ -291,6 +298,54 @@ export default function Designflows() {
               style={styles.sectionImage}
               onClick={() => openLightbox(prototyp1Img)}
             />
+            <p style={styles.sectionText}>
+              While it managed to fit the features i wanted, the first iteration did have a
+              few issues though:
+            </p>
+            <div style={{ ...styles.issuesGrid, ...(isMobile ? styles.issuesGridMobile : null) }}>
+              <div style={styles.issueBox}>It lacks visual chunking</div>
+              <div style={styles.issueBox}>Doesn't provide necessary information about its current tasks</div>
+              <div style={styles.issueBox}>Visuals for battery takes unnecessary space and lacks visual clarity</div>
+            </div>
+            <h3 style={styles.subheading}>Iteration #2</h3>
+            <p style={styles.sectionText}>
+              To fix those issues, these were the resolutions for second iteration:
+            </p>
+            <ol style={styles.list}>
+              <li>Every Hexabot got placed inside of a visual box with a higher contrast</li>
+              <li>Removed ETA from the box, and added a progress bar with relevant information</li>
+              <li>
+                Removed icon for battery, slimmed the visual and placed % side of it to
+                represent existing mental models of battery.
+              </li>
+            </ol>
+            <img
+              src={prototyp2Img}
+              alt="Designflows prototype iteration 2"
+              style={{ ...styles.sectionImage, maxWidth: '160px' }}
+              onClick={() => openLightbox(prototyp2Img)}
+            />
+            <p style={styles.sectionText}>
+              I tested this version with anyone I could get my hands on. Feedback was
+              largely positive, but understanding the context still took more effort than
+              it should have. One question kept coming up:
+            </p>
+            <blockquote style={styles.quote}>
+              <p style={styles.quoteText}>&quot;Am I on the dashboard right now...?&quot;</p>
+            </blockquote>
+            <p style={styles.sectionText}>
+              This was signal that the menu buttons did NOT work as intended. I had to
+              redo a few things. The edits i did was:
+            </p>
+            <ol style={styles.list}>
+              <li>Removed the page-swap-styled menu in the bottom middle of the screen</li>
+              <li>Added a menu button in the top right corner, illustrating a Dashboard</li>
+              <li>Add a page title that says &quot;Your Hexabots&quot;</li>
+            </ol>
+            <p style={styles.sectionText}>
+              With only a few more days to go, i started adding details to the design,
+              like colors, shadows and a mockup map of the moon with the hexabot.
+            </p>
           </section>
 
           {lightbox}
@@ -424,6 +479,28 @@ const styles = {
     fontSize: '1.05rem',
     color: '#fff',
     lineHeight: 1.8,
+  },
+  issuesGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(3, 1fr)',
+    gap: '12px',
+  },
+  issuesGridMobile: {
+    gridTemplateColumns: '1fr',
+  },
+  issueBox: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    textAlign: 'center',
+    minHeight: '100px',
+    padding: '16px 20px',
+    background: 'rgba(239,68,68,0.08)',
+    border: '1px solid #ef4444',
+    borderRadius: 0,
+    fontSize: '0.95rem',
+    color: '#fff',
+    lineHeight: 1.5,
   },
   pageNamesGrid: {
     display: 'grid',
