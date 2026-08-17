@@ -2,12 +2,14 @@ import { useRef, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useTransition } from '../components/TransitionProvider'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { projects } from '../data/projects'
 
 export default function ProjectLayout({ project, intro, resultContent, processContent, showHero = true, heroImage, showWipBanner = true, showToggle = true }) {
   const { navigateTo } = useTransition()
   const [view, setView] = useState('process')
   const pageRef = useRef(null)
   const isMobile = useIsMobile()
+  const moreProjects = projects.filter(p => p.slug !== project.slug && !p.disabled)
 
   return (
     <motion.main
@@ -93,6 +95,27 @@ export default function ProjectLayout({ project, intro, resultContent, processCo
           </motion.div>
         </AnimatePresence>
       </div>
+
+      {moreProjects.length > 0 && (
+        <div style={styles.moreProjects}>
+          <h2 style={styles.moreProjectsTitle}>More Projects</h2>
+          <div style={styles.moreProjectsGrid}>
+            {moreProjects.map(p => (
+              <button
+                key={p.slug}
+                type="button"
+                onClick={() => navigateTo(`/project/${p.slug}`)}
+                style={styles.moreProjectCard}
+              >
+                {p.image && <img src={p.image} alt="" style={styles.moreProjectImage} />}
+                <div style={styles.moreProjectContent}>
+                  <h3 style={styles.moreProjectName}>{p.name}</h3>
+                </div>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
 
       <div style={styles.footerActions}>
         <button type="button" onClick={() => navigateTo('/')} style={styles.footerButton}>
@@ -248,6 +271,52 @@ const styles = {
     fontSize: '0.95rem',
     color: '#fff',
     lineHeight: 1.7,
+  },
+  moreProjects: {
+    marginTop: '96px',
+  },
+  moreProjectsTitle: {
+    fontSize: '1.1rem',
+    fontWeight: 700,
+    letterSpacing: '0.08em',
+    textTransform: 'uppercase',
+    color: '#fff',
+    marginBottom: '24px',
+    textAlign: 'left',
+  },
+  moreProjectsGrid: {
+    display: 'grid',
+    gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+    gap: '16px',
+  },
+  moreProjectCard: {
+    display: 'flex',
+    flexDirection: 'column',
+    background: 'none',
+    border: '1px solid rgba(255,255,255,0.15)',
+    padding: 0,
+    overflow: 'hidden',
+    cursor: 'pointer',
+    textAlign: 'left',
+    font: 'inherit',
+    color: '#fff',
+  },
+  moreProjectImage: {
+    width: '100%',
+    height: '140px',
+    objectFit: 'cover',
+    display: 'block',
+  },
+  moreProjectContent: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '4px',
+    padding: '16px',
+  },
+  moreProjectName: {
+    fontSize: '1.15rem',
+    fontWeight: 700,
+    color: '#fff',
   },
   footerActions: {
     display: 'flex',

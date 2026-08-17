@@ -1,7 +1,7 @@
 import cookiesImg from '../assets/cookies.png'
 import trustableImg from '../assets/trustable.jpg'
 import designflowsImg from '../assets/designflows.png'
-import minorProjectsImg from '../assets/Case images/Minor Projects/Netikett/Net1.png'
+import otherProjectsImg from '../assets/Case images/Other Projects/Netikett/Net1.png'
 
 export const projects = [
   {
@@ -43,14 +43,14 @@ export const projects = [
   },
   {
     id: 4,
-    slug: 'minor-projects',
+    slug: 'other-projects',
     number: '04',
-    name: 'Minor Projects',
+    name: 'Other Projects',
     title: 'A few smaller things worth a look',
     description: '',
     tags: [],
     color: '#efe8e0',
-    image: minorProjectsImg,
+    image: otherProjectsImg,
     featured: true,
   },
 ]
