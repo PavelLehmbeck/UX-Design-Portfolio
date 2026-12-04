@@ -11,6 +11,8 @@ export const projects = [
     name: 'Cookie Thesis',
     title: 'Do you also hate cookies?',
     description: 'How do we give the users their control back of their personal data?',
+    // Intro paragraph shown on the case study page and in the portfolio builder.
+    intro: "Data cookies has always been a pete peeve of mine. Surely there are better ways to design pop-ups than what you encounter every single day? Turns out, maybe the best design is to get rid of them. Sort of. Let me explain...",
     tags: ['UX Research', 'System Design'],
     color: '#f0ede8',
     image: cookiesImg,
@@ -23,6 +25,7 @@ export const projects = [
     name: 'Designflows',
     title: 'What can you design in 4 days?',
     description: '',
+    intro: "For 4 days straight, the biggest design hotshots (and then me of course), compete to make the best design to a given context. Even though i did not win, I'm still proud of my process and result.",
     tags: ['UI Design', 'Competition'],
     color: '#ede8f0',
     image: designflowsImg,

@@ -1,0 +1,55 @@
+.builder-page {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+@keyframes builder-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.builder-blink {
+  animation: builder-blink 1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .builder-blink {
+    animation: none;
+  }
+}
+
+@media print {
+  @page {
+    margin: 0;
+  }
+
+  html, body, .builder-page {
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+  }
+
+  .builder-page {
+    padding: 0.5in 0.7in !important;
+    max-width: 100% !important;
+  }
+
+  .builder-inner {
+    padding-bottom: 0 !important;
+  }
+
+  .builder-hide-print {
+    display: none !important;
+  }
+
+  .builder-paper {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .builder-section {
+    break-inside: avoid;
+    clip-path: none !important;
+  }
+}

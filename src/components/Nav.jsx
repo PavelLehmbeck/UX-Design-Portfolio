@@ -10,6 +10,7 @@ export default function Nav({ onProjectsClick, onLogoClick, color }) {
   const { navigateTo } = useTransition()
   const [menuOpen, setMenuOpen] = useState(false)
   const handleCvClick = () => { setMenuOpen(false); navigateTo('/cv') }
+  const handleBuildClick = () => { setMenuOpen(false); navigateTo('/build') }
 
   const handleLogoClick = () => { setMenuOpen(false); onLogoClick() }
   const handleProjectsClick = () => { setMenuOpen(false); onProjectsClick() }
@@ -43,6 +44,7 @@ export default function Nav({ onProjectsClick, onLogoClick, color }) {
             <motion.a href="#beyond" style={{ ...styles.link, color }}>Beyond</motion.a>
             <motion.a href="#contact" style={{ ...styles.link, color }}>Contact</motion.a>
             <motion.button type="button" onClick={handleCvClick} style={{ ...styles.linkButton, color }}>CV</motion.button>
+            <motion.button type="button" onClick={handleBuildClick} style={{ ...styles.linkButton, color }}>Build your own</motion.button>
           </div>
         )}
       </motion.nav>
@@ -105,6 +107,16 @@ export default function Nav({ onProjectsClick, onLogoClick, color }) {
               style={styles.overlayLink}
             >
               CV
+            </motion.button>
+            <motion.button
+              type="button"
+              onClick={handleBuildClick}
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.3 }}
+              style={styles.overlayLink}
+            >
+              Build your own
             </motion.button>
           </motion.div>
         )}

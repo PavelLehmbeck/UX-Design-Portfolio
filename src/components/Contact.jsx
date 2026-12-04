@@ -1,8 +1,10 @@
 import { motion } from 'framer-motion'
 import { useIsMobile } from '../hooks/useIsMobile'
+import { useTransition } from './TransitionProvider'
 
 export default function Contact() {
   const isMobile = useIsMobile()
+  const { navigateTo } = useTransition()
 
   return (
     <section id="contact" style={{ ...styles.section, ...(isMobile ? styles.sectionMobile : null) }}>
@@ -22,6 +24,9 @@ export default function Contact() {
         >
           lehmbeck.pavel@icloud.com
         </motion.a>
+        <button type="button" onClick={() => navigateTo('/build')} style={styles.build}>
+          Only interested in some of it? Build your own version of this portfolio →
+        </button>
       </motion.div>
     </section>
   )
@@ -60,5 +65,18 @@ const styles = {
     fontWeight: 600,
     color: '#111',
     textDecoration: 'none',
+  },
+  build: {
+    marginTop: '40px',
+    background: 'transparent',
+    border: '1px solid #111',
+    borderRadius: '100px',
+    padding: '10px 20px',
+    fontFamily: 'inherit',
+    fontSize: '0.9rem',
+    fontWeight: 600,
+    color: '#111',
+    cursor: 'pointer',
+    textAlign: 'left',
   },
 }

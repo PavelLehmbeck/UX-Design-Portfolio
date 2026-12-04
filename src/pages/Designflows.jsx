@@ -95,7 +95,7 @@ export default function Designflows() {
   return (
     <ProjectLayout
       project={project}
-      intro="For 4 days straight, the biggest design hotshots (and then me of course), compete to make the best design to a given context. Even though i did not win, I'm still proud of my process and result."
+      intro={project.intro}
       heroImage={designflowsIntroImg}
       resultContent={
         <div style={styles.resultWrap}>

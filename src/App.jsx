@@ -7,6 +7,7 @@ import Trustable from './pages/Trustable'
 import Designflows from './pages/Designflows'
 import OtherProjects from './pages/OtherProjects'
 import CV from './pages/CV'
+import Builder from './pages/Builder'
 
 // Spline's runtime is large, so only load it when /room is actually visited
 const RoomScene = lazy(() => import('./pages/RoomScene'))
@@ -21,6 +22,7 @@ export default function App() {
         <Route path="/project/designflows" element={<Designflows />} />
         <Route path="/project/other-projects" element={<OtherProjects />} />
         <Route path="/cv" element={<CV />} />
+        <Route path="/build" element={<Builder />} />
         <Route path="/room" element={<Suspense fallback={null}><RoomScene /></Suspense>} />
       </Routes>
     </TransitionProvider>

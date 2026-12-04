@@ -217,10 +217,7 @@ export default function CookieThesis() {
       project={project}
       showHero={false}
       showWipBanner={false}
-      intro="
-      Data cookies has always been a pete peeve of mine. Surely there are better ways
-      to design pop-ups than what you encounter every single day? Turns out, maybe the best design is to get rid of them. Sort of.
-      Let me explain..."
+      intro={project.intro}
       resultContent={<ResultContent />}
       processContent={
         <div style={styles.sections}>
