@@ -171,7 +171,7 @@ const styles = {
     borderLeft: '2px solid #2ecc71',
     // rem (not em) so nested expansions stay the same size instead of shrinking each level.
     fontSize: '0.95rem',
-    color: '#444',
+    color: 'var(--b-soft)',
   },
   link: {
     color: 'inherit',

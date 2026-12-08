@@ -3,6 +3,8 @@ import { useNavigate } from 'react-router-dom'
 import { animate } from 'framer-motion'
 
 const TransitionContext = createContext(null)
+// Hook and provider live together on purpose; this only affects hot-reload granularity.
+// eslint-disable-next-line react-refresh/only-export-components
 export const useTransition = () => useContext(TransitionContext)
 
 export function TransitionProvider({ children }) {

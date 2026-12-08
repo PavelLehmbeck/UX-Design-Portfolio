@@ -29,7 +29,21 @@ export default function Builder() {
   )
   const [lastAdded, setLastAdded] = useState(null)
   const [copied, setCopied] = useState(false)
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem('portfolio-theme')
+    if (saved === 'light' || saved === 'dark') return saved
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+  })
   const sectionRefs = useRef({})
+
+  // Theme lives on <html> so the colour variables in Builder.css also reach the
+  // hover bubbles, which are portalled to <body>.
+  useEffect(() => {
+    const root = document.documentElement
+    root.dataset.theme = theme
+    localStorage.setItem('portfolio-theme', theme)
+    return () => { delete root.dataset.theme }
+  }, [theme])
 
   // Keep the URL in sync so a built version can be shared.
   useEffect(() => {
@@ -91,6 +105,15 @@ export default function Builder() {
                 <BubbleTarget bubble="Download" type="button" onClick={() => window.print()} style={styles.outline}>Save PDF</BubbleTarget>
               </>
             )}
+            <BubbleTarget
+              bubble={theme === 'dark' ? 'Lights on' : 'Lights off'}
+              type="button"
+              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              onClick={() => setTheme(t => (t === 'dark' ? 'light' : 'dark'))}
+              style={styles.outline}
+            >
+              {theme === 'dark' ? '☀ Light' : '☾ Dark'}
+            </BubbleTarget>
             <BubbleTarget bubble="Open" type="button" onClick={() => navigateTo('/cv')} style={styles.outline}>View CV</BubbleTarget>
           </div>
         </div>
@@ -144,8 +167,9 @@ export default function Builder() {
 
 const styles = {
   main: {
-    background: '#fff',
-    color: '#111',
+    background: 'var(--b-bg)',
+    color: 'var(--b-ink)',
+    transition: 'background-color 0.3s ease, color 0.3s ease',
   },
   page: {
     maxWidth: '960px',
@@ -176,15 +200,15 @@ const styles = {
     border: 'none',
     fontSize: '0.9rem',
     fontWeight: 600,
-    color: '#111',
+    color: 'var(--b-ink)',
     cursor: 'pointer',
     padding: 0,
     letterSpacing: '0.02em',
   },
   outline: {
     background: 'transparent',
-    border: '1px solid #111',
-    color: '#111',
+    border: '1px solid var(--b-ink)',
+    color: 'var(--b-ink)',
     fontSize: '0.85rem',
     fontWeight: 600,
     padding: '10px 18px',
@@ -208,7 +232,7 @@ const styles = {
   title: {
     fontSize: 'clamp(3rem, 9vw, 6.5rem)',
     fontWeight: 400,
-    color: '#111',
+    color: 'var(--b-ink)',
     marginBottom: '16px',
   },
   titleSlashes: {
@@ -217,7 +241,7 @@ const styles = {
   lede: {
     fontSize: '1.05rem',
     lineHeight: 1.6,
-    color: '#555',
+    color: 'var(--b-muted)',
     maxWidth: '560px',
   },
   paper: {
@@ -228,7 +252,7 @@ const styles = {
     textAlign: 'center',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     fontSize: '0.95rem',
-    color: '#999',
+    color: 'var(--b-faint)',
   },
   emptyCursor: {
     color: '#2ecc71',

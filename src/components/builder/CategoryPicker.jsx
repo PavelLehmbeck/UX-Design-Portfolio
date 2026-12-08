@@ -38,7 +38,7 @@ export default function CategoryPicker({ selectedIds, onToggle, onPreset, onClea
           </BubbleTarget>
         ))}
         {selectedIds.length > 0 && (
-          <BubbleTarget bubble="Start over" lift={false} type="button" onClick={onClear} style={{ ...styles.presetButton, color: '#888' }}>
+          <BubbleTarget bubble="Start over" lift={false} type="button" onClick={onClear} style={{ ...styles.presetButton, color: 'var(--b-faint)' }}>
             Clear all
           </BubbleTarget>
         )}
@@ -52,9 +52,9 @@ const styles = {
     position: 'sticky',
     top: 0,
     zIndex: 10,
-    background: '#fff',
+    background: 'var(--b-bg)',
     padding: '16px 0',
-    borderBottom: '1px solid rgba(0,0,0,0.08)',
+    borderBottom: '1px solid var(--b-line-soft)',
     display: 'flex',
     flexDirection: 'column',
     alignItems: 'center',
@@ -68,10 +68,10 @@ const styles = {
   prompt: {
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     fontSize: '0.95rem',
-    color: '#111',
+    color: 'var(--b-ink)',
   },
   promptMark: {
-    color: '#1e8449',
+    color: 'var(--b-accent-text)',
     marginRight: '6px',
   },
   cursor: {
@@ -95,8 +95,8 @@ const styles = {
   chip: {
     flex: '0 0 auto',
     background: 'transparent',
-    border: '1px solid #111',
-    color: '#111',
+    border: '1px solid var(--b-ink)',
+    color: 'var(--b-ink)',
     fontFamily: 'inherit',
     fontSize: '0.88rem',
     fontWeight: 600,
@@ -120,13 +120,13 @@ const styles = {
     fontSize: '0.82rem',
   },
   presetLabel: {
-    color: '#777',
+    color: 'var(--b-faint)',
   },
   presetButton: {
     background: 'none',
     border: 'none',
     padding: 0,
-    color: '#111',
+    color: 'var(--b-ink)',
     fontFamily: 'inherit',
     fontSize: '0.82rem',
     textDecoration: 'underline',

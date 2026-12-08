@@ -3,7 +3,7 @@ import { useHoverBubble } from '../../hooks/useHoverBubble'
 // Same highlight as the expandable hover frame: green border plus a soft drop shadow.
 const liftStyle = {
   borderColor: '#2ecc71',
-  boxShadow: '0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06)',
+  boxShadow: 'var(--b-shadow)',
 }
 
 // Any clickable element with a hover bubble. `as` can be 'button', 'a', motion.button, etc.

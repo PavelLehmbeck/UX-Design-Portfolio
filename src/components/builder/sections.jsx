@@ -13,10 +13,10 @@ import { beyondCategories } from '../../data/beyond'
 import { hobbies } from '../../data/hobbies'
 
 // Sections render on white "paper": dark text, and a darker green for text so it stays readable.
-const INK = '#111'
-const MUTED = '#666'
+const INK = 'var(--b-ink)'
+const MUTED = 'var(--b-muted)'
 const ACCENT = '#2ecc71'
-const ACCENT_TEXT = '#1e8449'
+const ACCENT_TEXT = 'var(--b-accent-text)'
 
 // Shared data uses `·` between parts (CV, old page); the builder shows `/` instead.
 const slashed = text => text?.replaceAll(' · ', ' / ')
@@ -68,6 +68,7 @@ function ProjectRow({ project }) {
 
   return (
     <Expandable
+      hug={false}
       summary={
         <article style={styles.projectRow}>
           <div style={{ ...styles.thumbButton, background: project.color }}>
@@ -123,7 +124,9 @@ export function PersonalSection() {
   return (
     <div style={styles.personal}>
       <div style={styles.photoWrapper}>
-        <img src={personal.photo} alt={personal.name} style={styles.photo} />
+        <div style={styles.photoCrop}>
+          <img src={personal.photo} alt={personal.name} style={styles.photo} />
+        </div>
         <div style={styles.photoBorderRight} />
         <div style={styles.photoBorderBottom} />
       </div>
@@ -351,11 +354,20 @@ const styles = {
     aspectRatio: '1 / 1',
     flexShrink: 0,
   },
+  // Clips the zoomed photo; the green border lines sit outside it.
+  photoCrop: {
+    width: '100%',
+    height: '100%',
+    overflow: 'hidden',
+  },
   photo: {
     width: '100%',
     height: '100%',
     objectFit: 'cover',
     display: 'block',
+    // The subject stands in the lower-left of the shot, so zoom in towards that corner.
+    transform: 'scale(1.7)',
+    transformOrigin: '30% 78%',
   },
   photoBorderRight: {
     position: 'absolute',
@@ -443,7 +455,7 @@ const styles = {
   },
   cardTitle: {
     fontSize: '0.92rem',
-    color: '#333',
+    color: 'var(--b-soft)',
   },
   tags: {
     display: 'flex',
@@ -454,7 +466,7 @@ const styles = {
   tag: {
     fontSize: '0.72rem',
     padding: '3px 10px',
-    border: '1px solid rgba(0,0,0,0.25)',
+    border: '1px solid var(--b-line-strong)',
     borderRadius: '100px',
   },
   job: {
@@ -486,7 +498,7 @@ const styles = {
     padding: '5px 14px',
     borderRadius: '100px',
     border: '1.5px solid transparent',
-    background: '#f1f1ef',
+    background: 'var(--b-chip)',
     color: INK,
     cursor: 'pointer',
   },
@@ -504,9 +516,9 @@ const styles = {
     fontSize: '0.88rem',
     padding: '5px 14px',
     borderRadius: '100px',
-    border: '1.5px dashed #b5b5b5',
+    border: '1.5px dashed var(--b-faint)',
     background: 'transparent',
-    color: '#888',
+    color: 'var(--b-faint)',
     cursor: 'pointer',
   },
   contactItem: {

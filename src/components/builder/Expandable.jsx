@@ -7,7 +7,8 @@ const easeHouse = [0.76, 0, 0.24, 1]
 // The summary itself is the click target. While a mouse hovers it, a small bubble
 // follows the cursor (above and to the right) saying what a click will do, and a
 // frame outlines exactly what expands (or, when open, what will collapse).
-export default function Expandable({ summary, children, frameInset }) {
+// `hug` (default) shrinks a closed item to its content; pass hug={false} for wide rows.
+export default function Expandable({ summary, children, frameInset, hug = true }) {
   const [open, setOpen] = useState(false)
   const [bubbleHandlers, bubble, hovering] = useHoverBubble(open ? 'Collapse' : 'Expand')
   const [keyboardFocus, setKeyboardFocus] = useState(false)
@@ -29,7 +30,7 @@ export default function Expandable({ summary, children, frameInset }) {
   }
 
   return (
-    <div style={{ ...styles.wrapper, ...(open ? null : styles.wrapperHug) }}>
+    <div style={{ ...styles.wrapper, ...(open || !hug ? null : styles.wrapperHug) }}>
       <AnimatePresence>
         {(hovering || keyboardFocus) && (
           <motion.div
@@ -95,8 +96,8 @@ const styles = {
     zIndex: -1,
     border: '1.5px solid #2ecc71',
     borderRadius: '14px',
-    background: '#fff',
-    boxShadow: '0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06)',
+    background: 'var(--b-bg)',
+    boxShadow: 'var(--b-shadow)',
     pointerEvents: 'none',
   },
   summary: {
