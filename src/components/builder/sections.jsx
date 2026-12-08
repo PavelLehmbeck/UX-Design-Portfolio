@@ -51,7 +51,10 @@ function ItemList({ items }) {
             {item.description ? (
               <Expandable summary={row}>
                 <div style={{ ...styles.paragraphs, maxWidth: '640px' }}>
-                  {[].concat(item.description).map(text => <p key={text} style={styles.body}>{text}</p>)}
+                  <StretchText
+                    paragraphs={[].concat(item.description).map(p => (typeof p === 'string' ? [p] : p))}
+                    style={styles.body}
+                  />
                 </div>
               </Expandable>
             ) : row}
@@ -187,7 +190,7 @@ export function ExperienceSection() {
               </div>
             }
           >
-            <p style={styles.body}>{job.description}</p>
+            <StretchText paragraphs={[job.richDescription ?? [job.description]]} style={styles.body} />
           </Expandable>
         ))}
       </div>
@@ -284,6 +287,12 @@ export function ContactSection() {
       <div style={styles.contactItem}>
         <Label style={styles.contactLabel}>Phone number</Label>
         <BubbleTarget as="a" bubble="Call me" lift={false} href={personal.phoneHref} style={styles.email}>{personal.phone}</BubbleTarget>
+      </div>
+      <div style={styles.contactItem}>
+        <Label style={styles.contactLabel}>LinkedIn</Label>
+        <BubbleTarget as="a" bubble="New tab" lift={false} href={personal.linkedin} target="_blank" rel="noopener noreferrer" style={styles.email}>
+          Pavel Lehmbeck ↗
+        </BubbleTarget>
       </div>
     </div>
   )

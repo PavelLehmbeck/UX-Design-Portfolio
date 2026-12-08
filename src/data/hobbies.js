@@ -7,9 +7,7 @@
  *   - { link, href } is a link; leave href empty ('') for a placeholder
  */
 
-// TODO: replace with the real video URLs.
-const SCAN_GLOBAL_VIDEO_URL = ''
-const BATTERILAGRET_VIDEO_URL = ''
+import { links } from './links'
 
 export const hobbies = [
   {
@@ -19,10 +17,12 @@ export const hobbies = [
       {
         label: 'MDU Solar Team',
         more: [
-          ', where I have made several videos: some telling the story of the team, others as sponsor material for companies like ',
-          { link: 'Scan Global Logistics', href: SCAN_GLOBAL_VIDEO_URL },
+          ', where I have made several videos: some ',
+          { link: 'telling the story of the team', href: links.mdustVideo },
+          ', others as sponsor material for companies like ',
+          { link: 'Scan Global Logistics', href: links.scanGlobalVideo },
           ' and ',
-          { link: 'Batterilagret', href: BATTERILAGRET_VIDEO_URL },
+          { link: 'Batterilagret', href: links.batterilagretVideo },
         ],
       },
       '.',
@@ -61,7 +61,9 @@ export const hobbies = [
   {
     name: 'Lofi Music',
     description: [
-      'Take a listen to Yoann Garel, an amazing artist from France. His album Tell Me a Story is fantastic.',
+      'Take a listen to ',
+      { link: 'Yoann Garel', href: links.yoannGarel },
+      ', an amazing artist from France. His album Tell Me a Story is fantastic.',
     ],
   },
   {

@@ -6,6 +6,7 @@ import { useIsMobile } from '../hooks/useIsMobile'
 import CategoryPicker from '../components/builder/CategoryPicker'
 import SectionFrame from '../components/builder/SectionFrame'
 import BubbleTarget from '../components/bubble/BubbleTarget'
+import ExternalLinkConfirm from '../components/builder/ExternalLinkConfirm'
 import { categoryById } from '../data/builderCategories'
 import './Builder.css'
 
@@ -161,6 +162,7 @@ export default function Builder() {
           </AnimatePresence>
         </div>
       </div>
+      <ExternalLinkConfirm />
     </motion.main>
   )
 }

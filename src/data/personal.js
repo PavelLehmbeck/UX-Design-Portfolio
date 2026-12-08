@@ -1,4 +1,5 @@
 import profileImg from '../assets/profileimg.jpg'
+import { links } from './links'
 
 export const personal = {
   name: 'Pavel Lehmbeck',
@@ -7,6 +8,7 @@ export const personal = {
   email: 'lehmbeck.pavel@icloud.com',
   phone: '+46 72 508 88 18',
   phoneHref: 'tel:+46725088818',
+  linkedin: links.linkedin,
   photo: profileImg,
 }
 
@@ -33,7 +35,10 @@ export const aboutMe = [
         ' (a BSc from Mälardalen University, 2026, where my thesis became the ',
         {
           label: 'Cookie Thesis',
-          more: [', a look at how to give people real control over their personal data instead of yet another cookie pop-up'],
+          more: [
+            ', a look at how to give people real control over their personal data instead of yet another cookie pop-up. You can ',
+            { link: 'read the full thesis on DiVA', href: links.thesis },
+          ],
         },
         ' and I was named Interaction Design Student of the Year)',
       ],

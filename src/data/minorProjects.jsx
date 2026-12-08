@@ -54,7 +54,7 @@ export const minorProjects = [
     body: (
       <>
         MDU Solar Team is a student-driven project that builds a racing car powered by solar energy. From 2025 to 2026 I was responsible for the website and branding together with{' '}
-        <a href="https://www.linkedin.com/in/adrian-olof-borges/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
+        <a href="https://adrian.borges.se/" target="_blank" rel="noopener noreferrer" style={linkStyle}>
           Adrian Borges
         </a>
         .

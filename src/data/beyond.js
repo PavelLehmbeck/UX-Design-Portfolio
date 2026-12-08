@@ -1,3 +1,5 @@
+import { links } from './links'
+
 // Used by the "Beyond my portfolio" section, the CV and the portfolio builder.
 // An optional `description` makes the item expandable in the portfolio builder.
 // DRAFT descriptions: written from facts elsewhere on the site, so add your own details.
@@ -8,8 +10,14 @@ export const beyondCategories = [
       {
         name: 'BSc in Interaction Design',
         meta: 'Mälardalens University · 2026',
-        description:
-          'Three years of research, prototyping and systems thinking at Mälardalen University. My thesis became the Cookie Thesis, a look at how we could give people real control over their personal data instead of yet another cookie pop-up.',
+        // Paragraphs can also be lists of pieces (text and { link, href }).
+        description: [
+          [
+            'Three years of research, prototyping and systems thinking at Mälardalen University. My thesis became the Cookie Thesis, a look at how we could give people real control over their personal data instead of yet another cookie pop-up. ',
+            { link: 'Read it on DiVA', href: links.thesis },
+            '.',
+          ],
+        ],
       },
       {
         name: 'Associates degree in UX Design',
