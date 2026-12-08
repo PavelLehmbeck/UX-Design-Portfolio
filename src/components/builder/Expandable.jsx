@@ -94,7 +94,10 @@ const styles = {
     position: 'absolute',
     inset: '-10px -14px',
     zIndex: -1,
-    border: '1.5px solid #2ecc71',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1.5px',
+    borderStyle: 'solid',
+    borderColor: '#2ecc71',
     borderRadius: '14px',
     background: 'var(--b-bg)',
     boxShadow: 'var(--b-shadow)',

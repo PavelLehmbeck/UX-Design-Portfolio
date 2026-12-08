@@ -27,7 +27,10 @@ const styles = {
     transformOrigin: 'bottom left',
     background: 'var(--b-bg)',
     color: 'var(--b-ink)',
-    border: '1px solid var(--b-ink)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--b-ink)',
     boxShadow: 'var(--b-shadow)',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     fontSize: '0.75rem',

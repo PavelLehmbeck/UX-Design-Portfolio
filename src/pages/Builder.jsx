@@ -207,7 +207,10 @@ const styles = {
   },
   outline: {
     background: 'transparent',
-    border: '1px solid var(--b-ink)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--b-ink)',
     color: 'var(--b-ink)',
     fontSize: '0.85rem',
     fontWeight: 600,

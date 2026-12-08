@@ -95,7 +95,10 @@ const styles = {
   chip: {
     flex: '0 0 auto',
     background: 'transparent',
-    border: '1px solid var(--b-ink)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--b-ink)',
     color: 'var(--b-ink)',
     fontFamily: 'inherit',
     fontSize: '0.88rem',

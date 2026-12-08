@@ -408,7 +408,10 @@ const styles = {
     display: 'inline-block',
     textDecoration: 'none',
     background: 'transparent',
-    border: `1px solid ${INK}`,
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: `${INK}`,
     borderRadius: '100px',
     padding: '8px 18px',
     fontSize: '0.85rem',
@@ -466,7 +469,10 @@ const styles = {
   tag: {
     fontSize: '0.72rem',
     padding: '3px 10px',
-    border: '1px solid var(--b-line-strong)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--b-line-strong)',
     borderRadius: '100px',
   },
   job: {
@@ -497,7 +503,10 @@ const styles = {
     fontSize: '0.88rem',
     padding: '5px 14px',
     borderRadius: '100px',
-    border: '1.5px solid transparent',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1.5px',
+    borderStyle: 'solid',
+    borderColor: 'transparent',
     background: 'var(--b-chip)',
     color: INK,
     cursor: 'pointer',
@@ -516,7 +525,10 @@ const styles = {
     fontSize: '0.88rem',
     padding: '5px 14px',
     borderRadius: '100px',
-    border: '1.5px dashed var(--b-faint)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1.5px',
+    borderStyle: 'dashed',
+    borderColor: 'var(--b-faint)',
     background: 'transparent',
     color: 'var(--b-faint)',
     cursor: 'pointer',

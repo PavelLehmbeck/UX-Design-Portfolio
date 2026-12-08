@@ -128,7 +128,10 @@ const styles = {
     width: '30px',
     height: '30px',
     borderRadius: '50%',
-    border: '1px solid var(--b-line-strong)',
+    // Longhands (not `border`) so state overrides of borderColor reset cleanly.
+    borderWidth: '1px',
+    borderStyle: 'solid',
+    borderColor: 'var(--b-line-strong)',
     background: 'transparent',
     color: 'var(--b-ink)',
     fontSize: '0.85rem',
