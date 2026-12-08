@@ -7,103 +7,68 @@ export const personal = {
   email: 'lehmbeck.pavel@icloud.com',
   phone: '+46 72 508 88 18',
   phoneHref: 'tel:+46725088818',
-  shortBio: 'Most people call me a UX Designer.',
   photo: profileImg,
 }
 
 /*
- * The expandable "About me" story used by the portfolio builder.
+ * The "About me" text in the portfolio builder.
  *
  * Each paragraph is a list of pieces:
  *   - a string is plain text
- *   - { label, more } is a clickable phrase; clicking it inserts `more` right after it.
+ *   - { label, more } is an underlined phrase; clicking it inserts `more` right after it.
  *     `more` is itself a list of pieces, so expansions can nest as deep as you like.
- *
- * DRAFT: written from facts already on the site. Rewrite freely in your own voice.
+ *   - { link, href } is a link
  */
-export const aboutStory = [
+export const aboutMe = [
   [
-    "To keep it short, I'm a creative problem-solver with a user-centric focus. I'm ",
+    'Most people refer to me as a UX Designer. I have two degrees in ',
     {
-      label: 'based in Sweden',
-      more: [', but open to work from anywhere, whether that means relocating, going remote or something in between.'],
+      label: 'UX Design',
+      more: [' (an associate’s degree from Hyper Island, 2021, where my UX journey started)'],
     },
-    '.',
-  ],
-  [
-    'I hold a ',
+    ' / ',
     {
-      label: 'BSc in Interaction Design',
+      label: 'Interaction Design',
       more: [
-        ' from Mälardalen University (2026). My thesis became the ',
+        ' (a BSc from Mälardalen University, 2026, where my thesis became the ',
         {
           label: 'Cookie Thesis',
-          more: [
-            ', a deep dive into the consent pop-ups everyone clicks away, and how we could give people real control over their personal data instead. The full case study is under Professional projects',
-          ],
+          more: [', a look at how to give people real control over their personal data instead of yet another cookie pop-up'],
         },
-        ', and in my final year I was named ',
-        {
-          label: 'Interaction Design Student of the Year',
-          more: [' at Mälardalen University'],
-        },
+        ' and I was named Interaction Design Student of the Year)',
       ],
     },
-    ', and before that I studied ',
+    ", but mostly, I'm a problem solver. I thrive most in the early stages of the design process, where ideas turn into tangible solutions, like in ",
     {
-      label: 'UX design at Hyper Island',
-      more: [', where I took an associate’s degree in 2021'],
-    },
-    '.',
-  ],
-  [
-    "I've worked as a ",
-    {
-      label: 'freelance UX designer',
-      more: [' at Teamworx Nordic AB (2022–2023), across research, wireframing and prototyping'],
-    },
-    ', interned at ',
-    {
-      label: 'Brick Technologies and Savant Media',
+      label: 'startups',
       more: [
-        '. At BRICK I designed the app’s onboarding, the subscription page and station designs for their powerbank rentals; at Savant Media I supported client and product work for ten weeks',
-      ],
-    },
-    ', and spent years as a ',
-    {
-      label: 'shift manager at Max Burgers',
-      more: [', leading shifts and coordinating teams in a fast-paced service environment'],
-    },
-    '.',
-  ],
-  [
-    'These days I also ',
-    {
-      label: 'lead design for MDU Solar Team',
-      more: [
-        ', a student team building a racing car powered by solar energy. I’m responsible for the website and branding together with Adrian Borges',
-      ],
-    },
-    ', ',
-    {
-      label: 'facilitate workshops',
-      more: [' at Mälardalen University'],
-    },
-    ' and ',
-    {
-      label: 'pitch ideas',
-      more: [
-        '. At Idélab I won ',
-        { label: 'Best Pitch of the Year', more: [' (2024)'] },
-        ', was nominated for Best Idea of the Year, and in 2025 went through ',
+        ' (designing onboarding and subscription flows for BRICK’s powerbank rental app, freelancing as a UX designer at Teamworx Nordic, and building my own service, LeafSense, during Idélab’s ',
         {
           label: 'AXprogrammet',
           more: [
-            ', Idélab’s six-month accelerator at Mälardalen University, where participants turn a business idea into a real company through one-to-one business coaching and expert sessions on sales, marketing, law and economics. During my time, I developed a service called LeafSense (feel free to ask me more about it)',
+            ', a six-month accelerator at Mälardalen University where participants turn a business idea into a real company through one-to-one business coaching and expert sessions on sales, marketing, law and economics',
           ],
         },
+        ')',
+      ],
+    },
+    ' and ',
+    {
+      label: 'fast-paced environments',
+      more: [
+        ' (leading design for MDU Solar Team from 2025 to 2026, a student team building a solar-powered racing car, and pitching ideas at Idélab, where I won Best Pitch of the Year in 2024)',
       ],
     },
     '.',
+  ],
+  [
+    'I also love facilitating ',
+    {
+      label: 'workshops',
+      more: [
+        '. Every year I hold a workshop about Figma for first-year university students as part of their curriculum, and facilitating workshops was my specialisation area in my final year of studies',
+      ],
+    },
+    '. My dream is to one day start my own design firm.',
   ],
 ]

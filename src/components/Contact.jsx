@@ -24,8 +24,8 @@ export default function Contact() {
         >
           lehmbeck.pavel@icloud.com
         </motion.a>
-        <button type="button" onClick={() => navigateTo('/build')} style={styles.build}>
-          Only interested in some of it? Build your own version of this portfolio →
+        <button type="button" onClick={() => navigateTo('/')} style={styles.build}>
+          Check out my new portfolio →
         </button>
       </motion.div>
     </section>

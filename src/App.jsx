@@ -16,12 +16,15 @@ export default function App() {
   return (
     <TransitionProvider>
       <Routes>
-        <Route path="/" element={<Portfolio />} />
+        {/* The portfolio builder is the front page; the original one-pager lives on at /old. */}
+        <Route path="/" element={<Builder />} />
+        <Route path="/old" element={<Portfolio />} />
         <Route path="/project/cookie-thesis" element={<CookieThesis />} />
         <Route path="/project/trustable" element={<Trustable />} />
         <Route path="/project/designflows" element={<Designflows />} />
         <Route path="/project/other-projects" element={<OtherProjects />} />
         <Route path="/cv" element={<CV />} />
+        {/* Kept so earlier shared links (/build?s=...) still work. */}
         <Route path="/build" element={<Builder />} />
         <Route path="/room" element={<Suspense fallback={null}><RoomScene /></Suspense>} />
       </Routes>

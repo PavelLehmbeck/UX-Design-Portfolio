@@ -111,6 +111,7 @@ const styles = {
     color: '#000',
   },
   presets: {
+    marginTop: '24px',
     display: 'flex',
     flexWrap: 'wrap',
     justifyContent: 'center',

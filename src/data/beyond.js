@@ -54,14 +54,11 @@ export const beyondCategories = [
       {
         name: 'Workshop Facilitator',
         meta: 'Mälardalens University',
-        description:
-          'I facilitate workshops at Mälardalen University, and have run them with very different groups. In the Seniorpunkten project, for example, I held workshops together with seniors in Västerås.',
-      },
-      {
-        name: 'Graphic Design Lead',
-        meta: 'MDU Solar Team',
-        description:
-          'MDU Solar Team is a student team building a racing car powered by solar energy. Together with Adrian Borges I’m responsible for the website and branding, and I also make videos that tell the team’s story and serve as sponsor material.',
+        // A description can be a list of paragraphs.
+        description: [
+          "Facilitating workshops is something I've steadily improved at during my studies. I chose facilitation as my area of specialisation, and held multiple workshops during projects such as creating a website for Seniorpunkten.",
+          'Every year I also facilitate a workshop about Figma for first-year university students as part of their curriculum. It has been very well received, by both the students and the other teachers.',
+        ],
       },
       {
         name: 'Designflows Design Competition',

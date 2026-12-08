@@ -58,7 +58,10 @@ const SectionFrame = forwardRef(function SectionFrame(
       />
 
       <header style={styles.header}>
-        <h2 style={styles.heading}><Typewriter text={heading} delay={delay} /></h2>
+        <h2 style={styles.heading}>
+          <span aria-hidden="true" style={styles.slashes}>//</span>
+          <Typewriter text={heading} delay={delay} />
+        </h2>
         <BubbleTarget
           bubble="Remove"
           type="button"
@@ -111,6 +114,11 @@ const styles = {
     color: '#666',
     fontFamily: 'ui-monospace, SFMono-Regular, Menlo, Consolas, monospace',
     minHeight: '1.2em',
+  },
+  // `//` marks labels across the builder (green slashes, grey text).
+  slashes: {
+    color: '#2ecc71',
+    marginRight: '0.6em',
   },
   caret: {
     color: '#2ecc71',

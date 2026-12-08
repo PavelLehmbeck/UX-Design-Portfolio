@@ -5,7 +5,7 @@ import Slideshow from '../Slideshow'
 import Expandable from './Expandable'
 import StretchText from './StretchText'
 import BubbleTarget from '../bubble/BubbleTarget'
-import { personal, aboutStory } from '../../data/personal'
+import { personal, aboutMe } from '../../data/personal'
 import { projects } from '../../data/projects'
 import { minorProjects } from '../../data/minorProjects'
 import { experience } from '../../data/experience'
@@ -17,6 +17,19 @@ const INK = '#111'
 const MUTED = '#666'
 const ACCENT = '#2ecc71'
 const ACCENT_TEXT = '#1e8449'
+
+// Shared data uses `·` between parts (CV, old page); the builder shows `/` instead.
+const slashed = text => text?.replaceAll(' · ', ' / ')
+
+// `//` marks labels across the builder (green slashes, grey text).
+function Label({ children, style }) {
+  return (
+    <h4 style={style}>
+      <span aria-hidden="true" style={styles.slashes}>//</span>
+      {children}
+    </h4>
+  )
+}
 
 const byTitle = title => beyondCategories.find(c => c.title === title)?.items ?? []
 
@@ -30,14 +43,16 @@ function ItemList({ items }) {
         const row = (
           <div style={styles.listItem}>
             <span style={styles.itemName}>{item.name}</span>
-            {item.meta && <span style={styles.itemMeta}>{item.meta}</span>}
+            {item.meta && <span style={styles.itemMeta}>{slashed(item.meta)}</span>}
           </div>
         )
         return (
           <li key={item.name}>
             {item.description ? (
               <Expandable summary={row}>
-                <p style={{ ...styles.body, maxWidth: '640px' }}>{item.description}</p>
+                <div style={{ ...styles.paragraphs, maxWidth: '640px' }}>
+                  {[].concat(item.description).map(text => <p key={text} style={styles.body}>{text}</p>)}
+                </div>
               </Expandable>
             ) : row}
           </li>
@@ -115,11 +130,8 @@ export function PersonalSection() {
       <div style={styles.personalText}>
         <h3 style={styles.name}>{personal.name}</h3>
         <p style={styles.role}>{personal.title}</p>
-        {/* Only the description expands, so only it gets the hover frame.
-            Inside, green phrases expand further (see aboutStory in data/personal.js). */}
-        <Expandable summary={<p style={styles.body}>{personal.shortBio}</p>}>
-          <StretchText paragraphs={aboutStory} style={styles.body} />
-        </Expandable>
+        {/* Underlined words expand inline (see aboutMe in data/personal.js). */}
+        <StretchText paragraphs={aboutMe} style={styles.body} />
       </div>
     </div>
   )
@@ -135,7 +147,7 @@ export function ProjectsSection() {
       <div style={{ ...styles.stack, gap: 32 }}>
         {caseStudies.map(p => <ProjectRow key={p.slug} project={p} />)}
       </div>
-      <h4 style={styles.subheading}>Smaller professional work</h4>
+      <Label style={styles.subheading}>Smaller professional work</Label>
       <div style={{ ...styles.stack, gap: 20 }}>
         {professional.map(p => <MinorProject key={p.title} project={p} />)}
       </div>
@@ -166,9 +178,9 @@ export function ExperienceSection() {
               <div style={styles.job}>
                 <div style={styles.jobHead}>
                   <span style={styles.itemName}>{job.role}</span>
-                  <span style={styles.itemMeta}>{job.dates}</span>
+                  <span style={styles.itemMeta}>{slashed(job.dates)}</span>
                 </div>
-                <span style={styles.company}>{job.company}</span>
+                <span style={styles.company}>{slashed(job.company)}</span>
               </div>
             }
           >
@@ -176,7 +188,7 @@ export function ExperienceSection() {
           </Expandable>
         ))}
       </div>
-      <h4 style={styles.subheading}>Side roles</h4>
+      <Label style={styles.subheading}>Side roles</Label>
       <ItemList items={byTitle('Side projects')} />
     </div>
   )
@@ -263,11 +275,11 @@ export function ContactSection() {
   return (
     <div style={{ ...styles.stack, gap: 24 }}>
       <div style={styles.contactItem}>
-        <h4 style={styles.contactLabel}>Mail</h4>
+        <Label style={styles.contactLabel}>Mail</Label>
         <BubbleTarget as="a" bubble="Email me" lift={false} href={`mailto:${personal.email}`} style={styles.email}>{personal.email}</BubbleTarget>
       </div>
       <div style={styles.contactItem}>
-        <h4 style={styles.contactLabel}>Phone number</h4>
+        <Label style={styles.contactLabel}>Phone number</Label>
         <BubbleTarget as="a" bubble="Call me" lift={false} href={personal.phoneHref} style={styles.email}>{personal.phone}</BubbleTarget>
       </div>
     </div>
@@ -275,10 +287,19 @@ export function ContactSection() {
 }
 
 const styles = {
+  slashes: {
+    color: ACCENT,
+    marginRight: '0.6em',
+  },
   stack: {
     display: 'flex',
     flexDirection: 'column',
     gap: '16px',
+  },
+  paragraphs: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '14px',
   },
   body: {
     fontSize: '1rem',
@@ -325,7 +346,8 @@ const styles = {
   },
   photoWrapper: {
     position: 'relative',
-    width: '160px',
+    width: '240px',
+    maxWidth: '100%',
     aspectRatio: '1 / 1',
     flexShrink: 0,
   },

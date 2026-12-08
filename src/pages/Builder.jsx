@@ -31,12 +31,6 @@ export default function Builder() {
   const [copied, setCopied] = useState(false)
   const sectionRefs = useRef({})
 
-  useEffect(() => {
-    const previousTitle = document.title
-    document.title = 'Pavel Lehmbeck - Build your portfolio'
-    return () => { document.title = previousTitle }
-  }, [])
-
   // Keep the URL in sync so a built version can be shared.
   useEffect(() => {
     setSearchParams(sections.length ? { s: serialize(sections) } : {}, { replace: true })
@@ -87,7 +81,7 @@ export default function Builder() {
     >
       <div className="builder-inner" style={{ ...styles.page, ...(isMobile ? styles.pageMobile : null) }}>
         <div className="builder-hide-print" style={styles.actions}>
-          <BubbleTarget bubble="Home" lift={false} type="button" onClick={() => navigateTo('/')} style={styles.back}>← Back</BubbleTarget>
+          <BubbleTarget bubble="Open" lift={false} type="button" onClick={() => navigateTo('/old')} style={styles.back}>Old portfolio</BubbleTarget>
           <div style={styles.actionGroup}>
             {sections.length > 0 && (
               <>
@@ -102,10 +96,12 @@ export default function Builder() {
         </div>
 
         <header className="builder-hide-print" style={{ ...styles.intro, ...(isMobile ? styles.introMobile : null) }}>
-          <h1 style={styles.title}>Welcome to my portfolio.</h1>
+          <h1 style={styles.title}>
+            Portfolio by<br />
+            <span style={styles.titleSlashes}>//</span> Pavel Lehmbeck
+          </h1>
           <p style={styles.lede}>
-            I couldn&apos;t decide what I&apos;ll show you, so I let you decide yourself.
-            Pick what you care about and I&apos;ll print a version of my portfolio just for you.
+            Pick, Read, Print. Decide yourself.
           </p>
         </header>
 
@@ -120,7 +116,7 @@ export default function Builder() {
         <div className="builder-paper" style={styles.paper}>
           {sections.length === 0 && (
             <p style={styles.empty}>
-              Your portfolio will print here<span className="builder-blink" style={styles.emptyCursor}>▌</span>
+              Portfolio categories will show up here<span className="builder-blink" style={styles.emptyCursor}>▌</span>
             </p>
           )}
 
@@ -202,18 +198,21 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     textAlign: 'center',
-    minHeight: '40vh',
-    padding: '48px 0 32px',
+    minHeight: '34vh',
+    padding: '48px 0 4px',
   },
   introMobile: {
-    minHeight: '30vh',
-    padding: '32px 0 24px',
+    minHeight: '26vh',
+    padding: '32px 0 4px',
   },
   title: {
     fontSize: 'clamp(3rem, 9vw, 6.5rem)',
     fontWeight: 400,
     color: '#111',
     marginBottom: '16px',
+  },
+  titleSlashes: {
+    color: '#2ecc71',
   },
   lede: {
     fontSize: '1.05rem',

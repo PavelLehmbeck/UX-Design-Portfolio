@@ -1,7 +1,7 @@
 /*
  * Hobbies shown under "Outside of design" in the portfolio builder.
  *
- * `description` uses the same piece format as aboutStory in personal.js:
+ * `description` uses the same piece format as aboutMe in personal.js:
  *   - a string is plain text
  *   - { label, more } is a phrase that expands to show `more`
  *   - { link, href } is a link; leave href empty ('') for a placeholder
