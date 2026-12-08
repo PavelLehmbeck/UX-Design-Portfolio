@@ -97,9 +97,28 @@ export default function Designflows() {
       project={project}
       intro={project.intro}
       heroImage={designflowsIntroImg}
+      showWipBanner={false}
       resultContent={
         <div style={styles.resultWrap}>
-          <p style={styles.description}>{project.description}</p>
+          <div style={styles.resultText}>
+            <p style={styles.description}>
+              The final submission: high-fidelity app screens and a wireflow of the full
+              user journey, designed in four days.
+            </p>
+            <p style={styles.description}>
+              The app gives Moonwalkers one place to keep track of their Hexabots. The
+              overview lists every registered Hexabot in its own high-contrast card, with a
+              progress bar for its current task and battery shown as a familiar percentage.
+              Selecting a Hexabot focuses on that one robot: how its current task is going,
+              and which tasks it can take on next. Navigation moved to a dashboard button in
+              the top right corner, after testing showed that the original bottom menu
+              confused people.
+            </p>
+            <p style={styles.description}>
+              With more time, I would test the task flow with more people and explore how
+              Moonwalkers could coordinate several Hexabots at once.
+            </p>
+          </div>
           <div style={styles.breakout}>
             <div style={{ ...styles.breakoutInner, ...(isMobile ? styles.breakoutInnerMobile : null) }}>
               <img
@@ -150,31 +169,31 @@ export default function Designflows() {
 
             <h2 style={styles.sectionTitle}>Tell me more about the brief!</h2>
             <p style={styles.sectionText}>
-              Unfortunately, by entering the competition, you take part of a disclosed
-              document, which hinders me from sharing details about the brief. Though
-              what i can share is my experience and process, as well as the result.
+              Unfortunately, the brief is confidential to the competition's participants,
+              so I can't share its details. What I can share is my experience and
+              process, as well as the result.
             </p>
             <h3 style={styles.subheading}>Where would I even start?</h3>
             <p style={styles.sectionText}>
-              Like any good design, the key is to understand its users. The issue with
-              these users, is that they dont exist. Luckily, the brief did include
+              Like any good design, the key is to understand its users. The issue is that
+              these users don't exist. Luckily, the brief did include
               user insights from a fictional early access phase. Without spoiling too much,
-              i want to mention that these user insights were taken into consideration when
+              I want to mention that these user insights were taken into consideration when
               designing - which any good design should. </p>
           </section>
           <section style={styles.section}>
             <span style={styles.sectionNumber}>02</span>
             <h2 style={styles.sectionTitle}>What's the creative process like?</h2>
             <p style={styles.sectionText}>
-            Well, first I needed to understand what living on the moon even would be like.
+            Well, first I needed to understand what living on the Moon would even be like.
             For that, I needed to do some research and a lot of inspiration as well.
             </p>
             <p style={styles.sectionText}>
-            Turns out, the way they count days are very different from on earth.
-            One Lunar day/night averages 14 earth days. That means certain moon locations
-             go without sunlight for an entire month. Then there are the questions of
+            Turns out, the way days work there is very different from on Earth.
+            A lunar day lasts about 29.5 Earth days, so most places on the Moon get roughly
+             two weeks of darkness at a time. Then there are the questions of
              technical capabilities and limitations. How big are they? How do they charge? Do they fly?
-             Both usability and creativity are both enablers and showstoppers,
+             Usability and creativity are both enablers and showstoppers,
              since no one really has the answers to these questions.
 
              </p>
@@ -186,7 +205,7 @@ export default function Designflows() {
              />
              <blockquote style={styles.quote}>
               <p style={styles.quoteText}>
-                Imagine an Hexabot like an extremely sophisticated robot lawn mower. On the moon.
+                Imagine a Hexabot as an extremely sophisticated robot lawn mower. On the Moon.
               </p>
              </blockquote>
           </section>
@@ -195,9 +214,9 @@ export default function Designflows() {
             <h2 style={styles.sectionTitle}>Ideation sessions. A lot of them.</h2>
             <p style={styles.sectionText}>
             After research, I did multiple ideation sessions in order to figure out all types 
-            of possible functions that a hexabot could have. These brainstorms were done two more 
-            times, and then sorted the ideas (some were unfeasible, even for a moon robot).
-            These are the functions that were considered for the hexabot:
+            of possible functions that a Hexabot could have. I ran two more
+            brainstorms, then sorted the ideas (some were unfeasible, even for a Moon robot).
+            These are the functions that were considered for the Hexabot:
             </p>
             <img
               src={functionsImg}
@@ -284,11 +303,11 @@ export default function Designflows() {
             <span style={styles.sectionNumber}>04</span>
             <h2 style={styles.sectionTitle}>Prototyping</h2>
             <p style={styles.sectionText}>
-            The first concept i wanted to capture the main features of the product, 
-            which was to get an overview of the hexabots' statuses and give them tasks. 
-            In the first image (left one) i wanted to create an easy look over all the 
-            registered hexabots, see their battery etc, as well as giving them quick and
-             easy CTA buttons. The second image (right one) was focusing down on a single hexabot. 
+            The first concept I wanted to capture the main features of the product, 
+            which was to get an overview of the Hexabots' statuses and give them tasks. 
+            In the first image (left one) I wanted to create an easy look over all the 
+            registered Hexabots, see their battery etc, as well as giving them quick and
+             easy CTA buttons. The second image (right one) was focusing down on a single Hexabot. 
              The focus was to get an easy glance of how its doing in its current task and 
              structure available tasks. 
             </p>
@@ -299,7 +318,7 @@ export default function Designflows() {
               onClick={() => openLightbox(prototyp1Img)}
             />
             <p style={styles.sectionText}>
-              While it managed to fit the features i wanted, the first iteration did have a
+              While it managed to fit the features I wanted, the first iteration did have a
               few issues though:
             </p>
             <div style={{ ...styles.issuesGrid, ...(isMobile ? styles.issuesGridMobile : null) }}>
@@ -334,17 +353,17 @@ export default function Designflows() {
               <p style={styles.quoteText}>&quot;Am I on the dashboard right now...?&quot;</p>
             </blockquote>
             <p style={styles.sectionText}>
-              This was signal that the menu buttons did NOT work as intended. I had to
-              redo a few things. The edits i did was:
+              This was a signal that the menu buttons did NOT work as intended. I had to
+              redo a few things. The changes I made:
             </p>
             <ol style={styles.list}>
               <li>Removed the page-swap-styled menu in the bottom middle of the screen</li>
               <li>Added a menu button in the top right corner, illustrating a Dashboard</li>
-              <li>Add a page title that says &quot;Your Hexabots&quot;</li>
+              <li>Added a page title that says &quot;Your Hexabots&quot;</li>
             </ol>
             <p style={styles.sectionText}>
-              With only a few more days to go, i started adding details to the design,
-              like colors, shadows and a mockup map of the moon with the hexabot.
+              With only a few more days to go, I started adding details to the design,
+              like colors, shadows and a mockup map of the Moon with the Hexabot.
             </p>
           </section>
 
@@ -437,6 +456,11 @@ const styles = {
     borderRadius: '50%',
     fontSize: '1.1rem',
     cursor: 'pointer',
+  },
+  resultText: {
+    display: 'flex',
+    flexDirection: 'column',
+    gap: '16px',
   },
   description: {
     fontSize: '1.15rem',

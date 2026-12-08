@@ -77,14 +77,9 @@ export default function ProjectLayout({ project, intro, resultContent, processCo
                   <div style={styles.warning}>
                     <span style={styles.warningIcon}>⚠</span>
                     <div>
-                      <h2 style={styles.warningTitle}>CAUTION! WORK IN PROGRESS</h2>
+                      <h2 style={styles.warningTitle}>Work in progress</h2>
                       <p style={styles.warningText}>
-                        Alright, listen up! This site&apos;s still under construction — don&apos;t go treating
-                        anything below this line like it&apos;s finished. Margins are eyeballed, not measured
-                        yet, so don&apos;t come crying to me about alignment. Images are placeholders, structure&apos;s
-                        still getting framed, and the copy&apos;s stand-in text until somebody sits down and
-                        writes it for real. Keep your hard hat on, step around the loose panels, and don&apos;t
-                        quote me on any of it till I say it&apos;s signed off.
+                        This case study is being updated. Final visuals are in the Result tab.
                       </p>
                     </div>
                   </div>

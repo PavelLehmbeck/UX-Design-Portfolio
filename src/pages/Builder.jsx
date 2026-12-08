@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useTransition } from '../components/TransitionProvider'
+import { useInternalLink } from '../hooks/useInternalLink'
 import { useIsMobile } from '../hooks/useIsMobile'
 import CategoryPicker from '../components/builder/CategoryPicker'
 import SectionFrame from '../components/builder/SectionFrame'
@@ -21,7 +21,7 @@ function parseSections(param) {
 const serialize = sections => sections.map(s => s.id).join(',')
 
 export default function Builder() {
-  const { navigateTo } = useTransition()
+  const linkTo = useInternalLink()
   const isMobile = useIsMobile()
   const [searchParams, setSearchParams] = useSearchParams()
   // Sections restored from a shared link print one after another on first load.
@@ -96,7 +96,6 @@ export default function Builder() {
     >
       <div className="builder-inner" style={{ ...styles.page, ...(isMobile ? styles.pageMobile : null) }}>
         <div className="builder-hide-print" style={styles.actions}>
-          <BubbleTarget bubble="Open" lift={false} type="button" onClick={() => navigateTo('/old')} style={styles.back}>Old portfolio</BubbleTarget>
           <div style={styles.actionGroup}>
             {sections.length > 0 && (
               <>
@@ -115,7 +114,7 @@ export default function Builder() {
             >
               {theme === 'dark' ? '☀ Light' : '☾ Dark'}
             </BubbleTarget>
-            <BubbleTarget bubble="Open" type="button" onClick={() => navigateTo('/cv')} style={styles.outline}>View CV</BubbleTarget>
+            <BubbleTarget as="a" bubble="Open" {...linkTo('/cv')} style={styles.outline}>View CV</BubbleTarget>
           </div>
         </div>
 
@@ -125,7 +124,7 @@ export default function Builder() {
             <span style={styles.titleSlashes}>//</span> Pavel Lehmbeck
           </h1>
           <p style={styles.lede}>
-            Pick, Read, Print. Decide yourself.
+            Pick, read, print. Decide for yourself.
           </p>
         </header>
 
@@ -186,7 +185,7 @@ const styles = {
   },
   actions: {
     display: 'flex',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     alignItems: 'center',
     gap: '12px',
     minHeight: '40px',
@@ -197,17 +196,12 @@ const styles = {
     justifyContent: 'flex-end',
     gap: '8px',
   },
-  back: {
-    background: 'none',
-    border: 'none',
-    fontSize: '0.9rem',
-    fontWeight: 600,
-    color: 'var(--b-ink)',
-    cursor: 'pointer',
-    padding: 0,
-    letterSpacing: '0.02em',
-  },
+  // Buttons and links in the top bar share one font so they match.
   outline: {
+    display: 'inline-block',
+    fontFamily: 'system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif',
+    textDecoration: 'none',
+    lineHeight: 'normal',
     background: 'transparent',
     // Longhands (not `border`) so state overrides of borderColor reset cleanly.
     borderWidth: '1px',

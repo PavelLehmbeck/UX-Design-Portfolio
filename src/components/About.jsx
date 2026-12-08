@@ -63,7 +63,7 @@ export default function About({ opacity, y, visibility }) {
           style={{ ...styles.bio, ...(isMobile ? styles.bioMobile : null) }}
         >
           Most people call me a UX Designer.
-          To keep it short, i'm a creative problem-solver with a user-centric focus. 
+          To keep it short, I'm a creative problem-solver with a user-centric focus. 
         </motion.p>
       </div>
     </motion.section>

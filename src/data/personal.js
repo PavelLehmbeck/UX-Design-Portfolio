@@ -3,7 +3,7 @@ import { links } from './links'
 
 export const personal = {
   name: 'Pavel Lehmbeck',
-  title: 'Experience Designer / UX Designer / Creative',
+  title: 'Digital Product Designer',
   location: 'Sweden · Open everywhere',
   email: 'lehmbeck.pavel@icloud.com',
   phone: '+46 72 508 88 18',
@@ -26,7 +26,7 @@ export const aboutMe = [
     'Most people refer to me as a UX Designer. I have two degrees in ',
     {
       label: 'UX Design',
-      more: [' (an associate’s degree from Hyper Island, 2021, where my UX journey started)'],
+      more: [' (an associate degree from Hyper Island, 2021, where my UX journey started)'],
     },
     ' / ',
     {
@@ -47,7 +47,7 @@ export const aboutMe = [
     {
       label: 'startups',
       more: [
-        ' (designing onboarding and subscription flows for BRICK’s powerbank rental app, freelancing as a UX designer at Teamworx Nordic, and building my own service, LeafSense, during Idélab’s ',
+        ' (designing the subscription flow and venue interface for BRICK’s powerbank rental app, used by over a million people in 25 countries, freelancing as a UX designer at Teamworx Nordic, and building my own service, LeafSense, during Idélab’s ',
         {
           label: 'AXprogrammet',
           more: [
@@ -74,6 +74,6 @@ export const aboutMe = [
         '. Every year I hold a workshop about Figma for first-year university students as part of their curriculum, and facilitating workshops was my specialisation area in my final year of studies',
       ],
     },
-    '. My dream is to one day start my own design firm.',
+    '. Long term, I’d love to build a design studio of my own.',
   ],
 ]

@@ -9,7 +9,7 @@ export const beyondCategories = [
     items: [
       {
         name: 'BSc in Interaction Design',
-        meta: 'Mälardalens University · 2026',
+        meta: 'Mälardalen University · 2026',
         // Paragraphs can also be lists of pieces (text and { link, href }).
         description: [
           [
@@ -20,7 +20,7 @@ export const beyondCategories = [
         ],
       },
       {
-        name: 'Associates degree in UX Design',
+        name: 'Associate degree in UX Design',
         meta: 'Hyper Island · 2021',
         description:
           'Where my UX journey started. Hyper Island’s hands-on, team-based way of learning got me into user research, wireframing and prototyping, and was followed by a six-month design internship at Brick Technologies.',
@@ -38,7 +38,7 @@ export const beyondCategories = [
     items: [
       {
         name: 'Interaction Design Student of the Year',
-        meta: 'Mälardalens University · 2026',
+        meta: 'Mälardalen University · 2026',
         description:
           'Awarded in my final year of the Interaction Design programme at Mälardalen University.',
       },
@@ -61,7 +61,7 @@ export const beyondCategories = [
     items: [
       {
         name: 'Workshop Facilitator',
-        meta: 'Mälardalens University',
+        meta: 'Mälardalen University',
         // A description can be a list of paragraphs.
         description: [
           "Facilitating workshops is something I've steadily improved at during my studies. I chose facilitation as my area of specialisation, and held multiple workshops during projects such as creating a website for Seniorpunkten.",

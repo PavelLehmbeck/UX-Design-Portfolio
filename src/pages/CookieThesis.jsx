@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { projects } from '../data/projects'
+import PeopleStat from '../components/PeopleStat'
 import ProjectLayout from './ProjectLayout'
 import cookiesUI1 from '../assets/Case images/Cookies/cookies UI.png'
 import cookiesUI2 from '../assets/Case images/Cookies/cookies UI 2.png'
@@ -12,15 +13,15 @@ const project = projects.find(p => p.slug === 'cookie-thesis')
 
 const collageImages = [cookiesUI1, cookiesUI2, cookiesUI3]
 
-// Placeholder findings — swap in the real numbers/wording from the test sessions.
+// Findings from the six user tests. tone colours the participants: positive, neutral or negative.
 const testResults = [
-  { stat: '5/6', label: 'expressed the time aspect of the prototype to be positive compared to traditional cookie popups' },
-  { stat: '3/6', label: 'expressed overwhelmingly positive experience with the prototype compared to cookie-popups' },
-  { stat: '4/6', label: 'Said the amount of consent questions were good or reasonable' },
-  { stat: '4/6', label: 'Saw the customize feature as positive in their experience with the prototype' },
-  { stat: '2/6', label: 'Expressed that the prototype had too many options to answer' },
-  { stat: '2/6', label: 'Mentioned the language and/or terminology to be difficult to understand' },
-  { stat: '3/6', label: 'Were unsure about the navigation of the prototye' },
+  { stat: '5/6', label: 'expressed the time aspect of the prototype to be positive compared to traditional cookie pop-ups', tone: 'positive' },
+  { stat: '3/6', label: 'expressed overwhelmingly positive experience with the prototype compared to cookie pop-ups', tone: 'positive' },
+  { stat: '4/6', label: 'said the amount of consent questions were good or reasonable', tone: 'neutral' },
+  { stat: '4/6', label: 'saw the customize feature as positive in their experience with the prototype', tone: 'neutral' },
+  { stat: '2/6', label: 'expressed that the prototype had too many options to answer', tone: 'neutral' },
+  { stat: '2/6', label: 'mentioned the language and/or terminology to be difficult to understand', tone: 'negative' },
+  { stat: '3/6', label: 'were unsure about the navigation of the prototype', tone: 'negative' },
 ]
 
 const designGuidelines = [
@@ -81,7 +82,7 @@ function ResultContent() {
     <div style={styles.result}>
       <div style={styles.section}>
         <h2 style={styles.sectionTitle}>Live prototype</h2>
-        <p style={styles.embedHint}>Try click the prototype</p>
+        <p style={styles.embedHint}>Try clicking the prototype</p>
         <div style={styles.prototypeEmbed}>
           <iframe
             key={prototypeKey}
@@ -128,18 +129,7 @@ function ResultContent() {
       <div>
         <h2 style={styles.sectionTitle}>What people thought</h2>
         <div style={styles.statsGrid}>
-          {testResults.map((result, i) => {
-            const emphasis =
-              i < 2 ? styles.statCardPositive
-              : i >= testResults.length - 2 ? styles.statCardNegative
-              : null
-            return (
-              <div key={i} style={{ ...styles.statCard, ...emphasis }}>
-                <span style={styles.statNumber}>{result.stat}</span>
-                <span style={styles.statLabel}>{result.label}</span>
-              </div>
-            )
-          })}
+          {testResults.map(result => <PeopleStat key={result.label} {...result} />)}
         </div>
       </div>
 
@@ -148,7 +138,7 @@ function ResultContent() {
         <ol style={styles.takeawaysList}>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>1.</span>
-            Clear want of an automatic system for collecting cookie consent in order to avoid friction in daily internet use.
+            A clear desire for an automatic system for collecting cookie consent in order to avoid friction in daily internet use.
           </li>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>2.</span>
@@ -156,11 +146,11 @@ function ResultContent() {
           </li>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>3.</span>
-            A system that effectively educates the user of cookies would have better compliance with GDPR. This requires time to want to be spent on the system from the user.
+            A system that effectively educates the user of cookies would have better compliance with GDPR. This requires users to be willing to spend time on it.
           </li>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>4.</span>
-            Popups should be avoided at all costs.
+            Pop-ups should be avoided at all costs.
           </li>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>5.</span>
@@ -168,7 +158,7 @@ function ResultContent() {
           </li>
           <li style={styles.takeawayItem}>
             <span style={styles.takeawayMarker}>6.</span>
-            In order to verify such system, further research is needed. My recommendation is to hand out users a more working prototype and gather user data over a longer period of time.
+            To verify such a system, further research is needed. My recommendation is to give users a more functional prototype and gather user data over a longer period of time.
           </li>
         </ol>
       </div>
@@ -226,7 +216,7 @@ export default function CookieThesis() {
             <h2 style={styles.sectionTitle}>What are cookies, anyway?</h2>
             <p style={styles.sectionText}>
               Cookies are small files websites store in your browser to remember
-              information about you. They have a big range of usage and ethical levels.
+              information about you. They vary widely in purpose and in how ethically they're used.
             </p>
             <p style={styles.sectionText}>Some examples:</p>
             <div style={styles.examplesRow}>
@@ -253,17 +243,16 @@ export default function CookieThesis() {
               </li>
             </ol>
             <p style={styles.sectionText}>
-              These of course are complex to explain, so either websites opts into
-              either having very long paragraphs explaining every detail (preferably
-              in as small text as possible), or a short one-liner that barely
-              explains anything at all.
+              These are complex to explain, so websites either use very long
+              paragraphs explaining every detail (preferably in as small text as
+              possible), or a short one-liner that barely explains anything at all.
             </p>
           </section>
           <section style={styles.section}>
             <span style={styles.sectionNumber}>02</span>
             <h2 style={styles.sectionTitle}>The problem</h2>
             <p style={styles.sectionText}>
-              I could speak hours about the problems cookies presents. If you are
+              I could talk for hours about the problems cookies present. If you are
               interested, you should read my paper about it{' '}
               <a
                 href="https://www.diva-portal.org/smash/record.jsf?pid=diva2%3A2072988&dswid=-9911"
@@ -278,15 +267,14 @@ export default function CookieThesis() {
               But to keep it short, cookies and its current system of gathering
               consent from the users present a lot of ethical issues. Most of it
               stems from the lack of good user experience, which leads to
-              manipulation and taking advantage of the users. Research shows a
-              significant high percentage of contradicting decision-making to
-              when asked in person what they would want to have tracked. Also
-              only does only 5,3% of all cookie interfaces actually comply with
-              regulations, which to me, is f***ing crazy.
+              manipulation and taking advantage of the users. People's choices in cookie
+              banners often contradict what they say they want when asked directly. One large
+              study found at least one potential GDPR violation in 94.7% of the
+              almost 30,000 websites it analysed, which to me is staggering.
             </p>
             <blockquote style={styles.quote}>
               <p style={styles.quoteText}>
-                94,7% of cookie systems does not comply with regulations.
+                At least one potential GDPR violation in 94.7% of the analysed websites.
               </p>
               <span style={styles.quoteCite}>— Bollinger et al. 2022</span>
             </blockquote>
@@ -298,9 +286,8 @@ export default function CookieThesis() {
             As I was approaching the problem, I tried to make a design
             within the current system in place - <span style={styles.underline}>cookie pop-ups</span>. Though,
             the more I read about the issue I realized the challenge is
-            not about how to make well-designed cookie-popups. Pop-ups are
-            inherently not serving the purpose it is legally obligated to do,
-            which is to inform as much as gathering consent. In order to create a
+            not about how to make well-designed cookie pop-ups. Pop-ups fail at
+            what the law requires: informing users, not just collecting consent. In order to create a
             better experience for internet users, a new system for cookies is needed.
             </p>
             <div style={styles.pivotRow}>
@@ -332,7 +319,7 @@ export default function CookieThesis() {
 
             <p style={styles.sectionText}>
             While we still need cookies, we still need a way to make a decision which
-            ones we want or not. But does user have the need to customize them for every
+            ones we want or not. But do users need to customize them for every
             individual website? In order to know that, I needed to test it.
             </p>
           </section>
@@ -342,8 +329,8 @@ export default function CookieThesis() {
             <p style={styles.sectionText}>
               I wanted to create a system that would allow the user to set their
               preferences once, which then would be sent to every website visited.
-              This would be perceived to be done through a onboarding process with
-              a new laptop browser, and preferences changed through browser settings.
+              This would happen during onboarding in a new browser, with preferences
+              changed later through the browser settings.
             </p>
             <p style={styles.sectionText}>
               Making a Figma prototype that would act as a browser with essential
@@ -366,7 +353,7 @@ export default function CookieThesis() {
               giving the users options that they would recognize, easy to answer as well
               as giving them the options to customize more detailed preferences.
             </p>
-            <p style={styles.embedHint}>Try click the prototype</p>
+            <p style={styles.embedHint}>Try clicking the prototype</p>
             <div style={styles.prototypeEmbed}>
               <iframe
                 key={prototypeKey}
@@ -400,7 +387,7 @@ export default function CookieThesis() {
             <p style={styles.sectionText}>
               The testing was done through semi-structured interviews, with the prototype
               as a tool for the participants to explore the context of cookies in browser settings.
-              These were my internal questions i wanted to have answered:
+              These were my internal questions I wanted to have answered:
             </p>
             <blockquote style={styles.quote}>
               <span style={styles.questionLabel}>QUESTION 1</span>
@@ -424,7 +411,7 @@ export default function CookieThesis() {
             </blockquote>
             <p style={styles.sectionText}>
               The testing was done with 6 participants. They were deliberately hand-picked 
-              to fit certain criterias:
+              to fit certain criteria:
             </p>
             <ul style={{ ...styles.takeawaysList, margin: 0 }}>
               <li style={styles.takeawayItem}>
@@ -433,7 +420,7 @@ export default function CookieThesis() {
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>—</span>
-                People i did not know
+                People I did not know
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>—</span>
@@ -462,18 +449,7 @@ export default function CookieThesis() {
               These are some of the important insights from the tests.
             </p>
             <div style={{ ...styles.statsGrid, marginTop: 0 }}>
-              {testResults.map((result, i) => {
-                const emphasis =
-                  i < 2 ? styles.statCardPositive
-                  : i >= testResults.length - 2 ? styles.statCardNegative
-                  : null
-                return (
-                  <div key={i} style={{ ...styles.statCard, ...emphasis }}>
-                    <span style={styles.statNumber}>{result.stat}</span>
-                    <span style={styles.statLabel}>{result.label}</span>
-                  </div>
-                )
-              })}
+              {testResults.map(result => <PeopleStat key={result.label} {...result} />)}
             </div>
           </section>
           <section style={styles.section}>
@@ -482,7 +458,7 @@ export default function CookieThesis() {
             <ol style={{ ...styles.takeawaysList, margin: 0 }}>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>1.</span>
-                Clear want of an automatic system for collecting cookie consent in order to avoid friction in daily internet use.
+                A clear desire for an automatic system for collecting cookie consent in order to avoid friction in daily internet use.
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>2.</span>
@@ -490,11 +466,11 @@ export default function CookieThesis() {
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>3.</span>
-                A system that effectively educates the user of cookies would have better compliance with GDPR. This requires time to want to be spent on the system from the user.
+                A system that effectively educates the user of cookies would have better compliance with GDPR. This requires users to be willing to spend time on it.
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>4.</span>
-                Popups should be avoided at all costs.
+                Pop-ups should be avoided at all costs.
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>5.</span>
@@ -502,7 +478,7 @@ export default function CookieThesis() {
               </li>
               <li style={styles.takeawayItem}>
                 <span style={styles.takeawayMarker}>6.</span>
-                In order to verify such system, further research is needed. My recommendation is to hand out users a more working prototype and gather user data over a longer period of time.
+                To verify such a system, further research is needed. My recommendation is to give users a more functional prototype and gather user data over a longer period of time.
               </li>
             </ol>
           </section>
@@ -666,29 +642,12 @@ const styles = {
     gap: '16px',
     marginTop: '20px',
   },
-  statCard: {
-    display: 'flex',
-    flexDirection: 'column',
-    gap: '8px',
-    padding: '20px',
-    background: 'rgba(255,255,255,0.05)',
-    border: '1px solid rgba(255,255,255,0.12)',
-  },
+  // Green/red outlines, also used by the example and pivot boxes.
   statCardPositive: {
     border: '1px solid rgba(134,239,172,0.5)',
   },
   statCardNegative: {
     border: '1px solid rgba(252,165,165,0.5)',
-  },
-  statNumber: {
-    fontSize: '1.75rem',
-    fontWeight: 700,
-    color: '#fff',
-  },
-  statLabel: {
-    fontSize: '0.9rem',
-    color: '#fff',
-    lineHeight: 1.5,
   },
   sections: {
     display: 'flex',

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { useTransition } from '../TransitionProvider'
+import { useInternalLink } from '../../hooks/useInternalLink'
 import Slideshow from '../Slideshow'
 import Expandable from './Expandable'
 import StretchText from './StretchText'
@@ -66,8 +66,7 @@ function ItemList({ items }) {
 }
 
 function ProjectRow({ project }) {
-  const { navigateTo } = useTransition()
-  const open = () => navigateTo(`/project/${project.slug}`)
+  const linkTo = useInternalLink()
 
   return (
     <Expandable
@@ -92,7 +91,7 @@ function ProjectRow({ project }) {
     >
       <div style={styles.stack}>
         {project.intro && <p style={styles.body}>{project.intro}</p>}
-        <BubbleTarget bubble="Open" type="button" onClick={open} style={styles.pill}>Open case study →</BubbleTarget>
+        <BubbleTarget as="a" bubble="Open" {...linkTo(`/project/${project.slug}`)} style={styles.pill}>Open case study →</BubbleTarget>
       </div>
     </Expandable>
   )
@@ -144,20 +143,25 @@ export function PersonalSection() {
 }
 
 export function ProjectsSection() {
-  const { navigateTo } = useTransition()
+  const linkTo = useInternalLink()
   const caseStudies = projects.filter(p => !p.disabled && p.slug !== 'other-projects')
-  const professional = minorProjects.filter(p => p.kind === 'professional')
+  const professional = minorProjects.filter(p => p.kind === 'professional' && p.group !== 'brand')
+  const brand = minorProjects.filter(p => p.group === 'brand')
 
   return (
     <div style={styles.stack}>
       <div style={{ ...styles.stack, gap: 32 }}>
         {caseStudies.map(p => <ProjectRow key={p.slug} project={p} />)}
       </div>
+      <Label style={styles.subheading}>Brand &amp; identity</Label>
+      <div style={{ ...styles.stack, gap: 20 }}>
+        {brand.map(p => <MinorProject key={p.title} project={p} />)}
+      </div>
       <Label style={styles.subheading}>Smaller professional work</Label>
       <div style={{ ...styles.stack, gap: 20 }}>
         {professional.map(p => <MinorProject key={p.title} project={p} />)}
       </div>
-      <BubbleTarget bubble="Open" type="button" onClick={() => navigateTo('/project/other-projects')} style={styles.pill}>
+      <BubbleTarget as="a" bubble="Open" {...linkTo('/project/other-projects')} style={styles.pill}>
         See them all →
       </BubbleTarget>
     </div>

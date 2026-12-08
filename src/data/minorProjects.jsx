@@ -1,5 +1,6 @@
 // Minor projects shown on /project/other-projects and in the portfolio builder.
 // kind: 'professional' (client, internship or team work) or 'hobby' (personal / school side projects).
+// group: optional 'brand' to show it under "Brand & identity" in the portfolio builder.
 import mdust1 from '../assets/Case images/Other Projects/MDU Solar Team/MDUST1.png'
 import mdust2 from '../assets/Case images/Other Projects/MDU Solar Team/MDUST2.png'
 import mdust3 from '../assets/Case images/Other Projects/MDU Solar Team/MDUST3.png'
@@ -49,6 +50,8 @@ export const minorProjects = [
   {
     title: 'MDU Solar Team Website & Branding',
     kind: 'professional',
+    // group: 'brand' lists it under "Brand & identity" in the portfolio builder.
+    group: 'brand',
     summary: 'Website and branding for a student team building a solar-powered racing car.',
     websiteUrl: 'https://mdusolarteam.se',
     body: (
@@ -72,22 +75,23 @@ export const minorProjects = [
   {
     title: 'Aivory Website',
     kind: 'professional',
-    summary: 'Design ideas and a design language for a newly started business.',
-    body: 'During my internship at Aivory, my responsibility was to come up with design ideas and a design language for the newly started business.',
+    summary: 'Early design concepts for the website of a planned design agency.',
+    body: 'During my internship at Savant Media, I worked on Aivory, a planned agency under Savant Media. I created early design concepts and a design language for its upcoming website.',
     images: [aivory1, aivory2, aivory3, aivory4, aivory5],
   },
   {
     title: 'Granne på G',
     kind: 'professional',
+    group: 'brand',
     summary: "A visual language for a student startup's pitch.",
-    body: 'Granne på G is a student project by a few students in Umeå. They needed visual language to convey their business idea to people they presented it for. They reached out and asked me to iterate on a design that were fit to their expectations and goal.',
+    body: 'Granne på G is a student project by a few students in Umeå. They needed a visual language to convey their business idea to the people they pitched it to, so they reached out and asked me to iterate on a design that fit their goals.',
     images: [granne1, granne2, granne3, granne4, granne5, granne6, granne7],
   },
   {
     title: 'Netikett-rörelsen',
     kind: 'hobby',
     summary: 'Storytelling mockup about the health effects of internet and social media.',
-    body: 'Netikett-rörelsen is a schoolwork project that revolved around conveying complex information in a storytelling format. I created the mockup page "Netikett-rörelsen" to inform about the health consequences of internet and social media.',
+    body: 'Netikett-rörelsen is a course project that revolved around conveying complex information in a storytelling format. I created the mockup page "Netikett-rörelsen" to inform about the health consequences of internet and social media.',
     images: [net1, net2, net3, net4, net5, net6, net7, net8],
   },
   {
@@ -109,8 +113,8 @@ export const minorProjects = [
   {
     title: 'BRICK',
     kind: 'professional',
-    summary: 'Onboarding, subscription UI and station designs for a powerbank rental app.',
-    body: "BRICK is a company that provides the service of renting powerbanks all around cities. At my internship at BRICK, i were responsible for the design of the app's onboarding screens, UI of their subscription page and minor UI elements like station designs.",
+    summary: 'The subscription flow and venue interface in a powerbank rental app with over a million users in 25 countries.',
+    body: "BRICK rents out powerbanks in cities across 25 countries and has over a million users. During my internship, my scope was two of the app's primary features: the design and flow of the subscription page, and the venue interface.",
     images: [brick1, brick2, brick3],
   },
 ]

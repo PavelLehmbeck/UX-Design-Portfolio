@@ -10,7 +10,7 @@ export const heroPhrases = [
   'creating websites',
   'Well made Figma Components',
   'Awwwards.com',
-  'competetive gaming',
+  'competitive gaming',
   'learning languages',
   'Kurzgesagt Youtube channel',
   'Apple Products',

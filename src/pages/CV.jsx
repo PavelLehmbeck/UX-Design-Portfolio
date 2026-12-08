@@ -16,7 +16,7 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Pavel Lehmbeck',
-  jobTitle: 'Experience Designer / UX Designer',
+  jobTitle: 'Digital Product Designer',
   email: 'mailto:lehmbeck.pavel@icloud.com',
   telephone: '+46725088818',
   address: { '@type': 'PostalAddress', addressCountry: 'SE' },
@@ -44,7 +44,7 @@ export default function CV() {
 
       <header style={styles.header}>
         <h1 style={styles.name}>Pavel Lehmbeck</h1>
-        <p style={styles.title}>Experience Designer / UX Designer / Creative</p>
+        <p style={styles.title}>Digital Product Designer</p>
         <div style={styles.contactRow}>
           <span>Sweden · Open everywhere</span>
           <span style={styles.dot}>·</span>
@@ -101,7 +101,7 @@ export default function CV() {
       <section className="cv-section" style={styles.section}>
         <h2 style={styles.sectionTitle}>Selected Projects</h2>
         <div style={styles.entryList}>
-          {projects.map(project => (
+          {projects.filter(project => !project.disabled).map(project => (
             <div className="cv-entry" key={project.slug} style={styles.entry}>
               <div style={styles.entryHead}>
                 <h3 style={styles.role}>{project.name}</h3>

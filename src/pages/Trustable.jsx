@@ -8,8 +8,8 @@ export default function Trustable() {
     <ProjectLayout
       project={project}
       intro="
-      For those who are up to speed might know that self-driving cars
-      are much safer than humans on the road. It's one easy to say, 
+      If you follow the field, you've probably heard that self-driving cars
+      are safer than human drivers. That's easy to say,
       but what do people really feel at a crossroad, stepping out in front of one?"
       resultContent={<p style={styles.description}>{project.description}</p>}
       processContent={

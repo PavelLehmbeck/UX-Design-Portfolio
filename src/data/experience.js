@@ -19,7 +19,8 @@ export const experience = [
     role: 'Design Intern',
     company: 'Savant Media',
     dates: '2025 · 10 weeks',
-    description: 'Ten-week design internship supporting client and product work.',
+    description:
+      'Ten-week design internship, working on Aivory, a planned agency under Savant Media. I created early design concepts and a design language for its upcoming website.',
   },
   {
     role: 'UX Designer',
@@ -31,7 +32,8 @@ export const experience = [
     role: 'Design Intern',
     company: 'Brick Technologies',
     dates: '2021 · 6 months',
-    description: 'Six-month design internship focused on product design fundamentals.',
+    description:
+      "Six-month design internship at BRICK, whose powerbank rental app has over a million users in 25 countries. I designed two of the app's primary features: the subscription page and its flow, and the venue interface.",
   },
   {
     role: 'Shift Manager',
